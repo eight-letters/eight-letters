@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-title-ko="여덟 글자 · Eight Letters" data-title-en="Eight Letters · 여덟 글자">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여덟 글자 · Eight Letters</title>
+<meta name="description" content="태어난 날의 여덟 글자로 읽는 나. 생일을 넣으면 사주와 풀이를 바로 보여 줍니다. Enter your birthday to see your Korean Saju chart and reading.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여덟 글자 · Eight Letters">
+<meta property="og:title" content="여덟 글자 · Eight Letters">
+<meta property="og:description" content="태어난 날의 여덟 글자로 읽는 나. 생일을 넣으면 사주와 풀이를 바로 보여 줍니다. Enter your birthday to see your Korean Saju chart and reading.">
+<meta property="og:url" content="https://eight-letters.github.io/eight-letters/">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d5afe'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='serif' font-weight='700' font-size='19' fill='%23fff'%3E%E5%85%AB%3C/text%3E%3C/svg%3E">
+<script>(function(){var l;try{l=localStorage.getItem('eight-lang')}catch(e){}if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';var d=document.documentElement;d.setAttribute('data-lang',l);d.lang=l;document.title=d.getAttribute('data-title-'+l)})()</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main"><span data-l="ko" lang="ko">본문으로 건너뛰기</span><span data-l="en" lang="en">Skip to content</span></a>
+<header class="top">
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true">八</span><span class="name"><span data-l="ko" lang="ko">여덟 글자</span><span data-l="en" lang="en">Eight Letters</span></span></a>
+  <nav class="menu" aria-label="Menu"><a data-nav="home" href="index.html"><span data-l="ko" lang="ko">내 사주</span><span data-l="en" lang="en">My chart</span></a><a data-nav="match" href="match.html"><span data-l="ko" lang="ko">궁합</span><span data-l="en" lang="en">Match</span></a><a data-nav="learn" href="learn.html"><span data-l="ko" lang="ko">사주 배우기</span><span data-l="en" lang="en">Learn</span></a><a data-nav="videos" href="videos.html"><span data-l="ko" lang="ko">영상</span><span data-l="en" lang="en">Videos</span></a><a data-nav="about" href="about.html"><span data-l="ko" lang="ko">소개</span><span data-l="en" lang="en">About</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-setlang="ko" lang="ko">한국어</button><button type="button" data-setlang="en" lang="en">EN</button></div>
+</header>
+<main id="main">
+<section class="hero">
+    <p class="eyebrow"><span data-l="ko" lang="ko">네 기둥, 여덟 글자</span><span data-l="en" lang="en">Four pillars, eight letters</span></p>
+    <h1><span data-l="ko" lang="ko">태어난 날의 <em>여덟 글자</em>로<br>읽는 나</span><span data-l="en" lang="en">Read yourself in the <em>eight letters</em><br>of your birthday</span></h1>
+    <p class="lead"><span data-l="ko" lang="ko">생일을 넣으면 사주와 풀이를 바로 보여 드려요. 입력한 내용은 이 기기 밖으로 나가지 않습니다.</span><span data-l="en" lang="en">Enter your birthday to see your Saju chart and reading right away. What you enter never leaves this device.</span></p>
+    <form class="card form" id="me-form" novalidate>
+      <div class="seg" role="radiogroup" aria-labelledby="me-cal-label">
+        <span class="sr" id="me-cal-label"><span data-l="ko" lang="ko">달력</span><span data-l="en" lang="en">Calendar</span></span>
+        <label><input type="radio" name="me-cal" value="solar" checked><span><span data-l="ko" lang="ko">양력</span><span data-l="en" lang="en">Solar</span></span></label>
+        <label><input type="radio" name="me-cal" value="lunar"><span><span data-l="ko" lang="ko">음력</span><span data-l="en" lang="en">Lunar</span></span></label>
+      </div>
+      <fieldset class="ymd">
+        <legend><span data-l="ko" lang="ko">생년월일</span><span data-l="en" lang="en">Date of birth</span></legend>
+        <label><span><span data-l="ko" lang="ko">년</span><span data-l="en" lang="en">Year</span></span><input type="number" id="me-y" inputmode="numeric" min="1900" max="2100" placeholder="1995" autocomplete="off" required></label>
+        <label><span><span data-l="ko" lang="ko">월</span><span data-l="en" lang="en">Month</span></span><select id="me-m" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+        <label><span><span data-l="ko" lang="ko">일</span><span data-l="en" lang="en">Day</span></span><select id="me-d" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
+      </fieldset>
+      <label class="check leap" id="me-leap-row" hidden><input type="checkbox" id="me-leap"> <span data-l="ko" lang="ko">윤달이에요</span><span data-l="en" lang="en">Leap month</span></label>
+      <label class="field"><span><span data-l="ko" lang="ko">태어난 시간</span><span data-l="en" lang="en">Time of birth</span></span><input type="time" id="me-t" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="me-unknown"> <span data-l="ko" lang="ko">태어난 시간을 몰라요</span><span data-l="en" lang="en">I do not know my time of birth</span></label>
+      <p class="err" id="me-err" role="alert" hidden></p>
+      <button class="btn" type="submit"><span data-l="ko" lang="ko">내 사주 보기</span><span data-l="en" lang="en">See my chart</span></button>
+      <p class="hint"><span data-l="ko" lang="ko">가입 없이 바로 봅니다. 서버에 보내거나 저장하지 않습니다.</span><span data-l="en" lang="en">No sign-up. Nothing is sent to or saved on a server.</span></p>
+    </form>
+  </section>
+  <section class="result" id="result" aria-live="polite" hidden></section>
+  <section class="videos" id="home-videos" hidden></section>
+  <noscript><p class="empty"><span data-l="ko" lang="ko">내용을 보려면 브라우저의 자바스크립트를 켜 주세요.</span><span data-l="en" lang="en">Please turn on JavaScript in your browser.</span></p></noscript>
+</main>
+<footer class="foot">
+  <p data-l="ko" lang="ko">풀이는 재미와 참고를 위한 것입니다. 중요한 결정의 근거로 삼지 마세요.</p><p data-l="en" lang="en">Readings are for fun and reference. Please do not base important decisions on them.</p>
+  <p data-l="ko" lang="ko">입력한 생일은 이 기기 밖으로 나가지 않습니다. 영상은 AI로 만듭니다.</p><p data-l="en" lang="en">The birthday you enter never leaves this device. Videos are made with AI.</p>
+  <p>© 2026 <span data-l="ko" lang="ko">여덟 글자</span><span data-l="en" lang="en">Eight Letters</span> · <a href="about.html"><span data-l="ko" lang="ko">소개와 계산 방식</span><span data-l="en" lang="en">About and how it is calculated</span></a></p>
+</footer>
+<script src="js/saju.js"></script>
+<script src="js/texts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
