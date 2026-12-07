@@ -344,9 +344,9 @@
 
   // ---------- 그림으로 저장 ----------
   // 그림은 이 브라우저 안에서 그린다. 생년월일은 그림에 넣지 않는다.
-  var EL_COLOR = [['#1f8f51', '#e3f6eb'], ['#d8432b', '#fde8e4'], ['#9a6c00', '#fbf1d6'], ['#626978', '#eef0f4'], ['#1f66c9', '#e2eefc']];
+  var EL_COLOR = [['#2f6b4a', '#e3ecdf'], ['#b04a33', '#f5e4db'], ['#94722a', '#f1e7cb'], ['#6b675f', '#e9e4da'], ['#2f5a78', '#dfe8ec']];
   var IMG_W = 1080, IMG_H = 1350;
-  var IMG_STYLE = { weight: '700', family: '"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif', card: '#fbf8f2' }; // 큰 글자의 굵기와 글꼴, 칸의 바탕색. v2 시안은 build-v2.js 가 이 줄을 바꾼다
+  var IMG_STYLE = { weight: '700', family: '"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif', card: '#fbf8f2' }; // 큰 글자의 굵기와 글꼴, 칸의 바탕색.
   function stemLabel(s) { return S.STEMS[s] + N().elementHan[S.STEM_ELEMENT[s]] + ' ' + stemName(s); }
   function canvasBase(topColor) {
     var c = doc.createElement('canvas'); c.width = IMG_W; c.height = IMG_H;
@@ -361,7 +361,7 @@
     function big(size) { return IMG_STYLE.weight + ' ' + size + 'px ' + (IMG_STYLE.family || sans); }
     function fit(text, size, min, maxW) { x.font = big(size); while (x.measureText(text).width > maxW && size > min) { size -= 2; x.font = big(size); } }
     function footer() {
-      x.font = '700 34px ' + sans; x.fillStyle = '#5f6471';
+      x.font = '700 34px ' + sans; x.fillStyle = '#7a756b';
       x.fillText(tr('여덟 글자 · Eight Letters', 'Eight Letters · 여덟 글자'), IMG_W / 2, IMG_H - 110);
       x.font = '500 28px ' + sans; x.fillText(tr('재미와 참고를 위한 풀이입니다', 'For fun and reference'), IMG_W / 2, IMG_H - 62);
     }
@@ -373,20 +373,20 @@
     x.font = k.big(300); x.fillStyle = col[0]; x.fillText(S.STEMS[r.dayMaster], W / 2, top + 210);
     k.pill(tr('일간 · ', 'Day master · ') + stemLabel(r.dayMaster), W / 2, top + 420, '800 38px ' + sans, IMG_STYLE.card, col[0], 34, 70);
     k.fit(dm.title, 64, 46, W - 160);
-    x.fillStyle = '#17181c'; x.fillText(dm.title, W / 2, top + 530);
+    x.fillStyle = '#1f2a24'; x.fillText(dm.title, W / 2, top + 530);
     var cy = top + 640;
     x.font = '700 36px ' + sans;
     var ws = dm.strengths.map(function (s) { return x.measureText(s).width + 56; }), total = ws.reduce(function (a, b) { return a + b; }, 0) + 20 * (ws.length - 1), sx = (W - total) / 2;
-    dm.strengths.forEach(function (s, i) { k.rr(sx, cy - 32, ws[i], 64, 32, IMG_STYLE.card); x.fillStyle = '#17181c'; x.fillText(s, sx + ws[i] / 2, cy + 2); sx += ws[i] + 20; });
+    dm.strengths.forEach(function (s, i) { k.rr(sx, cy - 32, ws[i], 64, 32, IMG_STYLE.card); x.fillStyle = '#1f2a24'; x.fillText(s, sx + ws[i] / 2, cy + 2); sx += ws[i] + 20; });
     var bw = 190, gap = 28, px = (W - (bw * 4 + gap * 3)) / 2, py = cy + 90;
     k.rr(px - 36, py - 30, bw * 4 + gap * 3 + 72, 400, 40, IMG_STYLE.card);
     ['hour', 'day', 'month', 'year'].forEach(function (key, i) {
       var pl = r.pillars[key], bx = px + i * (bw + gap);
-      x.font = '700 30px ' + sans; x.fillStyle = '#5f6471'; x.fillText(N().pillars[key] + (key === 'day' ? tr(' · 나', ' · me') : ''), bx + bw / 2, py + 10);
+      x.font = '700 30px ' + sans; x.fillStyle = '#7a756b'; x.fillText(N().pillars[key] + (key === 'day' ? tr(' · 나', ' · me') : ''), bx + bw / 2, py + 10);
       [pl ? [S.STEMS[pl.s], S.STEM_ELEMENT[pl.s]] : null, pl ? [S.BRANCHES[pl.b], S.BRANCH_ELEMENT[pl.b]] : null].forEach(function (ch, j) {
         var by = py + 50 + j * 150;
-        k.rr(bx + 15, by, bw - 30, 136, 28, ch ? EL_COLOR[ch[1]][1] : '#eff0f4');
-        x.font = k.big(92); x.fillStyle = ch ? EL_COLOR[ch[1]][0] : '#5f6471'; x.fillText(ch ? ch[0] : '?', bx + bw / 2, by + 72);
+        k.rr(bx + 15, by, bw - 30, 136, 28, ch ? EL_COLOR[ch[1]][1] : '#e9e2d3');
+        x.font = k.big(92); x.fillStyle = ch ? EL_COLOR[ch[1]][0] : '#7a756b'; x.fillText(ch ? ch[0] : '?', bx + bw / 2, by + 72);
       });
     });
     k.footer();
@@ -396,16 +396,16 @@
     var W = IMG_W, ea = S.STEM_ELEMENT[a.dayMaster], eb = S.STEM_ELEMENT[b.dayMaster];
     var k = canvasBase(EL_COLOR[ea][1]), x = k.x, sans = k.sans;
     [[a, ea, W / 2 - 250, tr('첫째 사람', 'First person')], [b, eb, W / 2 + 250, tr('둘째 사람', 'Second person')]].forEach(function (p) {
-      x.font = '700 32px ' + sans; x.fillStyle = '#5f6471'; x.fillText(p[3], p[2], 130);
+      x.font = '700 32px ' + sans; x.fillStyle = '#7a756b'; x.fillText(p[3], p[2], 130);
       k.rr(p[2] - 150, 180, 300, 300, 56, IMG_STYLE.card);
       x.font = k.big(210); x.fillStyle = EL_COLOR[p[1]][0]; x.fillText(S.STEMS[p[0].dayMaster], p[2], 338);
       k.pill(stemLabel(p[0].dayMaster), p[2], 540, '800 32px ' + sans, IMG_STYLE.card, EL_COLOR[p[1]][0], 28, 60);
     });
-    x.font = '800 90px ' + sans; x.fillStyle = '#5f6471'; x.fillText('×', W / 2, 330);
+    x.font = '800 90px ' + sans; x.fillStyle = '#7a756b'; x.fillText('×', W / 2, 330);
     k.fit(title, 60, 40, W - 160);
-    x.fillStyle = '#17181c'; x.fillText(title, W / 2, 690);
+    x.fillStyle = '#1f2a24'; x.fillText(title, W / 2, 690);
     // 풀이 글: 낱말 단위로 줄을 나눈다
-    x.font = '500 38px ' + sans; x.fillStyle = '#3a3d46';
+    x.font = '500 38px ' + sans; x.fillStyle = '#4d5149';
     var lines = [], line = '';
     body.split(' ').forEach(function (w) {
       var t = line ? line + ' ' + w : w;
