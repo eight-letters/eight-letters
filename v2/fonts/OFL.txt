@@ -1,0 +1,7 @@
+Noto Serif KR
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. Noto is a trademark of Google LLC.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license is available with a FAQ at: https://openfontlicense.org
+
+These files are subsets of the original font, taken from Google Fonts (https://fonts.google.com/noto/specimen/Noto+Serif+KR).
