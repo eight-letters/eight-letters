@@ -195,3 +195,15 @@ td.han{font-family:var(--han);font-size:20px;font-weight:800;color:var(--e)}
 .calgrid button[aria-pressed="true"]{border:2px solid var(--e);padding:4px 0 3px}
 .callegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .calday h3{margin-top:10px}
+
+/* 길일 찾기 (달력 안) */
+.calfind{margin:4px 0 12px;padding:12px;border-radius:14px;background:rgba(127,127,127,.08)}
+.calfind b,.calhits b{display:block;font-size:14px}
+.calfind p,.calhits p{margin:3px 0 8px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.calpick,.calhits div{display:flex;flex-wrap:wrap;gap:6px}
+.calpick button,.calhits button{border:1px solid var(--rule);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;cursor:pointer}
+.calpick button[aria-pressed="true"]{background:var(--ink,#17181c);border-color:var(--ink,#17181c);color:#fff}
+.calgrid button.dim{opacity:.3}
+.calhits{margin-top:12px}
+.calhits div{margin-top:6px}
+.calhits p{margin:8px 0 0}

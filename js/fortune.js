@@ -11,6 +11,14 @@
 
   var texts = {
     ko: {
+      // 길일 찾기: 하려는 일과 어울리는 관계. 좋은 날, 나쁜 날을 가르는 것이 아니라 그날의 분위기와 일을 맞춰 보는 것이다.
+      purposes: [
+        { rel: 'same', label: '사람 만나 함께하기' },
+        { rel: 'output', label: '꺼내 보이고 표현하기' },
+        { rel: 'wealth', label: '정리하고 마무리하기' },
+        { rel: 'power', label: '약속과 맡은 일 해내기' },
+        { rel: 'resource', label: '배우고 쉬어 가기' },
+      ],
       // 그날 오행의 분위기 한 줄 (나무, 불, 흙, 쇠, 물)
       dayMood: [
         '오늘은 나무의 날이라 뻗고 시작하는 분위기가 흐릅니다.',
@@ -65,6 +73,13 @@
       },
     },
     en: {
+      purposes: [
+        { rel: 'same', label: 'Meeting people' },
+        { rel: 'output', label: 'Showing and expressing' },
+        { rel: 'wealth', label: 'Sorting out and finishing' },
+        { rel: 'power', label: 'Keeping promises and duties' },
+        { rel: 'resource', label: 'Learning and resting' },
+      ],
       dayMood: [
         'Today is a Wood day, so the mood is about reaching out and starting.',
         'Today is a Fire day, so the mood is bright and lively.',
