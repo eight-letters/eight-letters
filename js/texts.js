@@ -115,6 +115,14 @@
         '올해는 쇠의 해라 정리하고 결실을 맺는 분위기가 흐릅니다.',
         '올해는 물의 해라 생각하고 준비하는 분위기가 흐릅니다.',
       ],
+      // 내년 카드에 쓰는 같은 글 ("올해" 대신 "내년")
+      moodNext: [
+        '내년은 나무의 해라 새로 시작하고 자라나는 분위기가 흐릅니다.',
+        '내년은 불의 해라 밝고 뜨겁고 빠른 분위기가 흐릅니다.',
+        '내년은 흙의 해라 다지고 자리를 잡는 분위기가 흐릅니다.',
+        '내년은 쇠의 해라 정리하고 결실을 맺는 분위기가 흐릅니다.',
+        '내년은 물의 해라 생각하고 준비하는 분위기가 흐릅니다.',
+      ],
     },
     en: {
       relation: {
@@ -131,27 +139,36 @@
         'This is a Metal year, so the mood is about tidying up and bearing fruit.',
         'This is a Water year, so the mood is about thinking and preparing.',
       ],
+      // 내년 카드에 쓰는 같은 글 ("올해" 대신 "내년")
+      moodNext: [
+        'Next year is a Wood year, so the mood is about starting and growing.',
+        'Next year is a Fire year, so the mood is bright, hot and fast.',
+        'Next year is an Earth year, so the mood is about settling and building a base.',
+        'Next year is a Metal year, so the mood is about tidying up and bearing fruit.',
+        'Next year is a Water year, so the mood is about thinking and preparing.',
+      ],
     },
   };
 
   // 궁합: 첫 사람(A)의 일간 오행이 본 둘째 사람(B)의 일간 오행 관계 5가지 + 천간합
+  // good: 잘 맞는 점, try: 함께 해 보기
   var matchTexts = {
     ko: {
-      combine: { title: '서로 끌리는 짝', body: '두 사람의 일간은 옛날부터 "합"이라고 부르는 짝입니다. 다른 점이 많은데도 이상하게 잘 맞물립니다. 서로에게 없는 것을 채워 주는 사이입니다.' },
-      same: { title: '닮은 두 사람', body: '두 사람은 같은 기운을 타고났습니다. 말하지 않아도 통하는 부분이 많고 친구처럼 편안합니다. 닮은 만큼 고집도 닮아서, 부딪힐 때는 한 사람이 먼저 한 발 물러서면 금방 풀립니다.' },
-      output: { title: '{A}이 {B}을 키워 주는 사이', body: '{A}의 기운이 {B}의 기운을 살리고 북돋웁니다. {A}은 아낌없이 주고, {B}은 그 덕에 힘을 얻습니다. {A}이 지치지 않도록 {B}이 고마움을 자주 표현하면 오래 좋습니다.' },
-      resource: { title: '{B}이 {A}을 키워 주는 사이', body: '{B}의 기운이 {A}의 기운을 살리고 북돋웁니다. {B}은 아낌없이 주고, {A}은 그 덕에 힘을 얻습니다. {B}이 지치지 않도록 {A}이 고마움을 자주 표현하면 오래 좋습니다.' },
-      wealth: { title: '{A}이 이끄는 사이', body: '{A}의 기운이 {B}의 기운을 다스리는 관계입니다. {A}이 방향을 잡고 {B}이 맞춰 주는 모양이 되기 쉽습니다. 서로 다른 만큼 배울 것이 많습니다. {A}이 {B}의 속도를 기다려 주면 좋은 짝이 됩니다.' },
-      power: { title: '{B}이 이끄는 사이', body: '{B}의 기운이 {A}의 기운을 다스리는 관계입니다. {B}이 방향을 잡고 {A}이 맞춰 주는 모양이 되기 쉽습니다. 서로 다른 만큼 배울 것이 많습니다. {B}이 {A}의 속도를 기다려 주면 좋은 짝이 됩니다.' },
+      combine: { title: '서로 끌리는 짝', body: '두 사람의 일간은 옛날부터 "합"이라고 부르는 짝입니다. 다른 점이 많은데도 이상하게 잘 맞물립니다. 서로에게 없는 것을 채워 주는 사이입니다.', good: '서로 다른 점이 오히려 끌림이 됩니다. 한 사람이 어려워하는 일을 다른 사람이 자연스럽게 맡습니다.', try: '함께 하는 일에서 역할을 나눠 보세요. 가끔은 각자의 시간도 챙기면 더 오래 편안합니다.' },
+      same: { title: '닮은 두 사람', body: '두 사람은 같은 기운을 타고났습니다. 말하지 않아도 통하는 부분이 많고 친구처럼 편안합니다. 닮은 만큼 고집도 닮아서, 부딪힐 때는 한 사람이 먼저 한 발 물러서면 금방 풀립니다.', good: '좋아하는 것과 싫어하는 것이 비슷해 함께 정하기 쉽습니다. 길게 설명하지 않아도 마음이 전해집니다.', try: '둘 다 해 보지 않은 일을 함께 해 보세요. 닮은 두 사람에게 새 바람이 됩니다.' },
+      output: { title: '{A}이 {B}을 키워 주는 사이', body: '{A}의 기운이 {B}의 기운을 살리고 북돋웁니다. {A}은 아낌없이 주고, {B}은 그 덕에 힘을 얻습니다. {A}이 지치지 않도록 {B}이 고마움을 자주 표현하면 오래 좋습니다.', good: '{A}의 말과 손길이 {B}에게 힘이 됩니다. {B}이 자라는 모습은 {A}에게도 기쁨입니다.', try: '가끔은 {B}이 먼저 챙겨 보세요. 주고받는 방향을 바꿔 보면 둘 다 편해집니다.' },
+      resource: { title: '{B}이 {A}을 키워 주는 사이', body: '{B}의 기운이 {A}의 기운을 살리고 북돋웁니다. {B}은 아낌없이 주고, {A}은 그 덕에 힘을 얻습니다. {B}이 지치지 않도록 {A}이 고마움을 자주 표현하면 오래 좋습니다.', good: '{B}의 말과 손길이 {A}에게 힘이 됩니다. {A}이 자라는 모습은 {B}에게도 기쁨입니다.', try: '가끔은 {A}이 먼저 챙겨 보세요. 주고받는 방향을 바꿔 보면 둘 다 편해집니다.' },
+      wealth: { title: '{A}이 이끄는 사이', body: '{A}의 기운이 {B}의 기운을 다스리는 관계입니다. {A}이 방향을 잡고 {B}이 맞춰 주는 모양이 되기 쉽습니다. 서로 다른 만큼 배울 것이 많습니다. {A}이 {B}의 속도를 기다려 주면 좋은 짝이 됩니다.', good: '{A}이 방향을 잡고 {B}이 살펴 주면 일이 잘 굴러갑니다. 정하기 어려운 일도 함께라면 빨리 정리됩니다.', try: '정하기 전에 {A}이 {B}의 생각을 먼저 물어보세요. {B}은 싫은 것을 싫다고 말해도 괜찮습니다.' },
+      power: { title: '{B}이 이끄는 사이', body: '{B}의 기운이 {A}의 기운을 다스리는 관계입니다. {B}이 방향을 잡고 {A}이 맞춰 주는 모양이 되기 쉽습니다. 서로 다른 만큼 배울 것이 많습니다. {B}이 {A}의 속도를 기다려 주면 좋은 짝이 됩니다.', good: '{B}이 방향을 잡고 {A}이 살펴 주면 일이 잘 굴러갑니다. 정하기 어려운 일도 함께라면 빨리 정리됩니다.', try: '정하기 전에 {B}이 {A}의 생각을 먼저 물어보세요. {A}은 싫은 것을 싫다고 말해도 괜찮습니다.' },
       note: '궁합 풀이는 두 사람의 일간(태어난 날의 천간)만 견주어 본 것입니다. 좋고 나쁨을 가르는 점수가 아니라, 서로를 이해하는 실마리로 읽어 주세요.',
     },
     en: {
-      combine: { title: 'A pair that pulls together', body: 'Your two day masters form a pair that has long been called a "union". You differ in many ways, yet you fit together oddly well. Each fills in what the other lacks.' },
-      same: { title: 'Two of a kind', body: 'You were both born with the same energy. Much goes without saying and you feel as easy as friends. You are alike in stubbornness too, so when you clash it clears up fast if one of you steps back first.' },
-      output: { title: '{A} helps {B} grow', body: 'The energy of {A} feeds and lifts {B}. {A} gives freely and {B} gains strength from it. It stays good for a long time if {B} says thank you often, so that {A} does not run dry.' },
-      resource: { title: '{B} helps {A} grow', body: 'The energy of {B} feeds and lifts {A}. {B} gives freely and {A} gains strength from it. It stays good for a long time if {A} says thank you often, so that {B} does not run dry.' },
-      wealth: { title: '{A} tends to lead', body: 'The energy of {A} steers {B}. It easily becomes {A} setting the direction and {B} going along. Being so different, you have a lot to learn from each other. You make a good pair when {A} waits for the pace of {B}.' },
-      power: { title: '{B} tends to lead', body: 'The energy of {B} steers {A}. It easily becomes {B} setting the direction and {A} going along. Being so different, you have a lot to learn from each other. You make a good pair when {B} waits for the pace of {A}.' },
+      combine: { title: 'A pair that pulls together', body: 'Your two day masters form a pair that has long been called a "union". You differ in many ways, yet you fit together oddly well. Each fills in what the other lacks.', good: 'Your differences are what draw you together. What one of you finds hard, the other picks up naturally.', try: 'Split the roles when you do something together. Keeping some time apart now and then keeps things easy for longer.' },
+      same: { title: 'Two of a kind', body: 'You were both born with the same energy. Much goes without saying and you feel as easy as friends. You are alike in stubbornness too, so when you clash it clears up fast if one of you steps back first.', good: 'Your likes and dislikes are similar, so deciding together is easy. Feelings get across without long explanations.', try: 'Try something neither of you has done before. It brings fresh air to two people who are alike.' },
+      output: { title: '{A} helps {B} grow', body: 'The energy of {A} feeds and lifts {B}. {A} gives freely and {B} gains strength from it. It stays good for a long time if {B} says thank you often, so that {A} does not run dry.', good: 'The words and care of {A} give strength to {B}. Watching {B} grow is a joy for {A} too.', try: 'Now and then, let {B} be the one who looks after things first. Switching who gives and who receives is easier on you both.' },
+      resource: { title: '{B} helps {A} grow', body: 'The energy of {B} feeds and lifts {A}. {B} gives freely and {A} gains strength from it. It stays good for a long time if {A} says thank you often, so that {B} does not run dry.', good: 'The words and care of {B} give strength to {A}. Watching {A} grow is a joy for {B} too.', try: 'Now and then, let {A} be the one who looks after things first. Switching who gives and who receives is easier on you both.' },
+      wealth: { title: '{A} tends to lead', body: 'The energy of {A} steers {B}. It easily becomes {A} setting the direction and {B} going along. Being so different, you have a lot to learn from each other. You make a good pair when {A} waits for the pace of {B}.', good: 'Things run well when {A} sets the direction and {B} checks the details. Hard choices get settled faster together.', try: 'Before deciding, {A} can ask what {B} thinks. It is fine for {B} to say no to what does not feel right.' },
+      power: { title: '{B} tends to lead', body: 'The energy of {B} steers {A}. It easily becomes {B} setting the direction and {A} going along. Being so different, you have a lot to learn from each other. You make a good pair when {B} waits for the pace of {A}.', good: 'Things run well when {B} sets the direction and {A} checks the details. Hard choices get settled faster together.', try: 'Before deciding, {B} can ask what {A} thinks. It is fine for {A} to say no to what does not feel right.' },
       note: 'This reading compares only the two day masters (the heavenly stem of each birthday). It is not a score of good or bad. Read it as a hint for understanding each other.',
     },
   };
