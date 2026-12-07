@@ -346,13 +346,13 @@
   // 그림은 이 브라우저 안에서 그린다. 생년월일은 그림에 넣지 않는다.
   var EL_COLOR = [['#1f8f51', '#e3f6eb'], ['#d8432b', '#fde8e4'], ['#9a6c00', '#fbf1d6'], ['#626978', '#eef0f4'], ['#1f66c9', '#e2eefc']];
   var IMG_W = 1080, IMG_H = 1350;
-  var IMG_STYLE = { weight: '800', family: '', card: '#fff' }; // 큰 글자의 굵기와 글꼴, 칸의 바탕색. v2 시안은 build-v2.js 가 이 줄을 바꾼다
+  var IMG_STYLE = { weight: '700', family: '"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif', card: '#fbf8f2' }; // 큰 글자의 굵기와 글꼴, 칸의 바탕색. v2 시안은 build-v2.js 가 이 줄을 바꾼다
   function stemLabel(s) { return S.STEMS[s] + N().elementHan[S.STEM_ELEMENT[s]] + ' ' + stemName(s); }
   function canvasBase(topColor) {
     var c = doc.createElement('canvas'); c.width = IMG_W; c.height = IMG_H;
     var x = c.getContext('2d');
     var sans = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-    var g = x.createLinearGradient(0, 0, 0, IMG_H); g.addColorStop(0, topColor); g.addColorStop(0.62, '#fafafa');
+    var g = x.createLinearGradient(0, 0, 0, IMG_H); g.addColorStop(0, topColor); g.addColorStop(0.62, '#f4efe6');
     x.fillStyle = g; x.fillRect(0, 0, IMG_W, IMG_H);
     x.textAlign = 'center'; x.textBaseline = 'middle';
     function rr(px, py, w, hh, rad, fill) { x.beginPath(); x.moveTo(px + rad, py); x.arcTo(px + w, py, px + w, py + hh, rad); x.arcTo(px + w, py + hh, px, py + hh, rad); x.arcTo(px, py + hh, px, py, rad); x.arcTo(px, py, px + w, py, rad); x.closePath(); x.fillStyle = fill; x.fill(); }

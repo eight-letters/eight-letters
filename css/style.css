@@ -220,3 +220,120 @@ td.han{font-family:var(--han);font-size:20px;font-weight:800;color:var(--e)}
 .luckday h3{margin-top:8px}
 .luck .linkbtn{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;padding:4px 0;margin-top:6px;cursor:pointer}
 .luck p.small,.luck p.small-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+
+/* ==========================================================================
+   2026-12 정식 디자인 (v2 시안에서 옴): 아이보리 바탕, 짙은 초록, 금색, 명조 제목, 수묵 산
+   위쪽의 처음 디자인 위에 색, 글꼴, 모양만 덮어쓴다. 구조(클래스, 마크업)는 같다.
+   ========================================================================== */
+
+/* ==========================================================================
+   v2 디자인 시안: 아이보리 바탕, 짙은 초록, 금색, 명조 제목, 수묵 산
+   이 파일은 website/design/v2_theme.css 이고, scripts/build-v2.js 가 v1 의 style.css 뒤에 붙여 site/v2/css/style.css 를 만든다.
+   v1 의 구조(클래스, 마크업)는 그대로 두고 색, 글꼴, 모양만 덮어쓴다.
+   ========================================================================== */
+:root{
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Songti SC",Georgia,serif;
+  --han:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Songti SC",serif;
+  --bg:#f4efe6;--card:#fbf8f2;--ink:#1f2a24;--muted:#7a756b;--accent:#2f4a3c;--onaccent:#f6f0e2;--rule:#e3dccf;
+  --field:#d8cfbe;--track:#e9e2d3;--soft:#ece5d7;--gold:#d9bd8a;--gold-ink:#9a7b45;--deep:#22392e;
+  --r:18px;--r2:12px;--shadow:0 1px 2px rgba(60,50,30,.04),0 8px 24px rgba(60,50,30,.06);--w:760px;
+  --mount:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160V120Q40 100 70 108Q110 60 150 84Q190 30 235 70Q270 50 300 86Q340 70 400 110V160Z' fill='%238a8474' opacity='.14'/%3E%3Cpath d='M120 160Q170 110 210 124Q250 84 300 118Q340 100 400 132V160Z' fill='%238a8474' opacity='.2'/%3E%3C/svg%3E");
+  --mount-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160V120Q40 100 70 108Q110 60 150 84Q190 30 235 70Q270 50 300 86Q340 70 400 110V160Z' fill='%238a8474' opacity='.1'/%3E%3Cpath d='M120 160Q170 110 210 124Q250 84 300 118Q340 100 400 132V160Z' fill='%238a8474' opacity='.13'/%3E%3C/svg%3E");
+  --mount-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160V120Q40 100 70 108Q110 60 150 84Q190 30 235 70Q270 50 300 86Q340 70 400 110V160Z' fill='%23d9bd8a' opacity='.16'/%3E%3Cpath d='M120 160Q170 110 210 124Q250 84 300 118Q340 100 400 132V160Z' fill='%23d9bd8a' opacity='.2'/%3E%3C/svg%3E");
+}
+/* 오행 색: 바탕에 어울리게 한 톤 낮춤 */
+.wood{--e:#2f6b4a;--s:#e3ecdf}.fire{--e:#b04a33;--s:#f5e4db}.earth{--e:#94722a;--s:#f1e7cb}.metal{--e:#6b675f;--s:#e9e4da}.water{--e:#2f5a78;--s:#dfe8ec}
+
+body{background:var(--bg) var(--mount-soft) no-repeat right -40px top 96px/420px auto;color:var(--ink)}
+:focus-visible{outline-color:var(--gold-ink)}
+.skip{background:var(--deep);color:var(--onaccent)}
+
+/* 머리 */
+.top{padding-block:18px}
+.logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em}
+html[data-lang="en"] .logo .name{text-transform:uppercase;letter-spacing:.16em;font-size:16px}
+.mark{background:var(--deep);color:var(--gold);border-radius:10px;font-weight:700}
+.menu{font-weight:500}
+.menu a:hover{background:var(--soft)}
+.menu a.on{background:var(--deep);color:var(--onaccent)}
+.lang{background:var(--soft)}
+.lang button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,30,.15)}
+
+/* 첫 화면 */
+.hero{text-align:left;padding:28px 0 6px}
+.eyebrow{font-family:var(--serif);font-weight:500;letter-spacing:.14em;color:var(--gold-ink);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--deep);font-size:clamp(28px,6.4vw,42px);line-height:1.3}
+h1 em{color:var(--gold-ink)}
+.lead{margin:12px 0 0;max-width:520px;color:var(--muted)}
+h2,h3,.sec-title h2,.card h2,.card h3,.prose h2,.prose h3{font-family:var(--serif);font-weight:700;color:var(--deep);letter-spacing:-.005em}
+
+/* 카드: 아이보리 바탕에 아래쪽 수묵 산 */
+.card{background:var(--card) var(--mount) no-repeat right -24px bottom -6px/190px auto;border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow)}
+.card p{color:#5f5b52}
+
+/* 입력: 짙은 초록 카드 */
+.form{max-width:460px;margin:26px 0 0;padding:22px 20px 20px;border-radius:var(--r);color:var(--onaccent);
+  background:linear-gradient(160deg,#2f4a3c 0%,#22392e 100%);box-shadow:0 10px 30px rgba(34,57,46,.25);position:relative;overflow:hidden}
+.form::before{content:"";position:absolute;right:-30px;bottom:0;width:260px;height:104px;background:var(--mount-gold) no-repeat right bottom/contain;pointer-events:none}
+.form>*{position:relative}
+.form h2{font-family:var(--serif);color:var(--onaccent);font-size:19px}
+.form .ymd legend,.form .field>span{color:var(--onaccent);font-weight:600}
+.form .ymd label span{color:#c9cdbf}
+.seg{background:rgba(0,0,0,.22)}
+.seg span{color:#c9cdbf}
+.seg span span,.form .ymd label span span,.form .field>span span{color:inherit}
+.seg input:checked+span{background:var(--gold);color:var(--deep);box-shadow:none}
+.seg input:focus-visible+span{outline-color:var(--gold)}
+.form input[type=number],.form input[type=time],.form select{background:#fbf8f2;border-color:transparent;color:var(--ink)}
+.form input:focus,.form select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,138,.35)}
+.form input:disabled{background:#cfd3c6;color:#6d7268}
+.form .check{color:#dfe2d6}
+.check input{accent-color:var(--gold-ink)}
+.form .check input{accent-color:var(--gold)}
+.form .hint{color:#c9cdbf;text-align:left}
+.err{background:#f5e4db;color:#8c3220}
+.btn{background:var(--deep);color:var(--onaccent);font-family:var(--serif);font-weight:700;letter-spacing:.02em;border-radius:14px}
+.btn:hover{box-shadow:0 6px 18px rgba(34,57,46,.28)}
+.form .btn{background:var(--gold);color:var(--deep)}
+.form .btn:hover{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--field)}
+.btn.ghost:hover{border-color:var(--deep)}
+.match-form{margin:26px 0 0;max-width:none}
+.match-form .form{max-width:none}
+.match-form>.btn{justify-self:start}
+
+/* 결과 */
+.sec-title h2{font-size:23px}
+.meta{color:var(--muted)}
+.pillar.me{background:#efe8d8;outline:1.5px solid var(--gold-ink)}
+.metag{background:var(--deep);color:var(--gold)}
+.ch{border-radius:14px}
+.ch b{font-weight:700}
+.note{background:#f6edd6;border-color:#e3d3a6;color:#5f4a17}
+.bar{background:var(--track)}
+.badge{background:var(--soft)}
+.strengths li{background:var(--soft)}
+.tip{background:#efe8d8;border-left:3px solid var(--gold)}
+.more{color:var(--gold-ink)}
+.linkbtn{color:var(--muted)}
+.pair .amp{font-family:var(--serif);color:var(--gold-ink)}
+.thumb{border-radius:var(--r)}
+
+/* 글 페이지 */
+.prose p,.prose li{color:#3d4039}
+.prose a:not(.btn){color:var(--gold-ink)}
+.table-wrap{background:var(--card);border-color:var(--rule)}
+th{background:#efe8d8;color:var(--muted)}
+td.han{font-weight:700}
+.notice{background:#efe8d8;border-color:#e0d3b4}
+.nf .big{color:var(--soft);-webkit-text-stroke:2px var(--field)}
+
+/* 아래 */
+.foot{border-top-color:var(--rule);color:var(--muted)}
+.foot .ver{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;background:var(--soft);font-weight:600}
+
+@media (max-width:720px){
+  body{background-size:300px auto;background-position:right -50px top 150px}
+  .form{max-width:none}
+  .match-form>.btn{justify-self:stretch}
+}

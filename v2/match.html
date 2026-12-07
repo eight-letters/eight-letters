@@ -1,82 +1,14 @@
 <!doctype html>
-<html lang="ko" data-lang="ko" data-title-ko="궁합 · 여덟 글자" data-title-en="Match · Eight Letters">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>궁합 · 여덟 글자</title>
-<meta name="description" content="두 사람의 생일로 보는 궁합. 두 사람의 일간이 어떻게 어울리는지 풀이합니다.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="여덟 글자 · Eight Letters">
-<meta property="og:title" content="궁합 · 여덟 글자">
-<meta property="og:description" content="두 사람의 생일로 보는 궁합. 두 사람의 일간이 어떻게 어울리는지 풀이합니다.">
-<meta property="og:url" content="https://eight-letters.github.io/eight-letters/v2/match.html">
-<meta name="theme-color" content="#f4efe6">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d5afe'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='serif' font-weight='700' font-size='19' fill='%23fff'%3E%E5%85%AB%3C/text%3E%3C/svg%3E">
-<script>(function(){var l;try{l=localStorage.getItem('eight-lang')}catch(e){}if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';var d=document.documentElement;d.setAttribute('data-lang',l);d.lang=l;document.title=d.getAttribute('data-title-'+l)})()</script>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<title>여덟 글자 · Eight Letters</title>
+<script>location.replace('../match.html' + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=../match.html">
 </head>
-<body data-page="match">
-<a class="skip" href="#main"><span data-l="ko" lang="ko">본문으로 건너뛰기</span><span data-l="en" lang="en">Skip to content</span></a>
-<header class="top">
-  <a class="logo" href="index.html"><span class="mark" aria-hidden="true">八</span><span class="name"><span data-l="ko" lang="ko">여덟 글자</span><span data-l="en" lang="en">Eight Letters</span></span></a>
-  <nav class="menu" aria-label="Menu"><a data-nav="home" href="index.html"><span data-l="ko" lang="ko">내 사주</span><span data-l="en" lang="en">My chart</span></a><a data-nav="match" href="match.html"><span data-l="ko" lang="ko">궁합</span><span data-l="en" lang="en">Match</span></a><a data-nav="learn" href="learn.html"><span data-l="ko" lang="ko">사주 배우기</span><span data-l="en" lang="en">Learn</span></a><a data-nav="videos" href="videos.html"><span data-l="ko" lang="ko">영상</span><span data-l="en" lang="en">Videos</span></a><a data-nav="about" href="about.html"><span data-l="ko" lang="ko">소개</span><span data-l="en" lang="en">About</span></a></nav>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-setlang="ko" lang="ko">한국어</button><button type="button" data-setlang="en" lang="en">EN</button></div>
-</header>
-<main id="main">
-<section class="hero small">
-    <p class="eyebrow"><span data-l="ko" lang="ko">궁합</span><span data-l="en" lang="en">Match</span></p>
-    <h1><span data-l="ko" lang="ko">두 사람의 <em>여덟 글자</em></span><span data-l="en" lang="en">The <em>eight letters</em> of two people</span></h1>
-    <p class="lead"><span data-l="ko" lang="ko">두 사람의 생일을 넣으면 어울림을 풀이해 드려요. 점수는 매기지 않습니다.</span><span data-l="en" lang="en">Enter two birthdays to read how you fit together. There is no score.</span></p>
-    <form class="match-form" id="match-form" novalidate>
-      <div class="card form"><h2><span data-l="ko" lang="ko">첫째 사람</span><span data-l="en" lang="en">First person</span></h2>
-      <div class="seg" role="radiogroup" aria-labelledby="a-cal-label">
-        <span class="sr" id="a-cal-label"><span data-l="ko" lang="ko">달력</span><span data-l="en" lang="en">Calendar</span></span>
-        <label><input type="radio" name="a-cal" value="solar" checked><span><span data-l="ko" lang="ko">양력</span><span data-l="en" lang="en">Solar</span></span></label>
-        <label><input type="radio" name="a-cal" value="lunar"><span><span data-l="ko" lang="ko">음력</span><span data-l="en" lang="en">Lunar</span></span></label>
-      </div>
-      <fieldset class="ymd">
-        <legend><span data-l="ko" lang="ko">생년월일</span><span data-l="en" lang="en">Date of birth</span></legend>
-        <label><span><span data-l="ko" lang="ko">년</span><span data-l="en" lang="en">Year</span></span><input type="number" id="a-y" inputmode="numeric" min="1900" max="2100" placeholder="1995" autocomplete="off" required></label>
-        <label><span><span data-l="ko" lang="ko">월</span><span data-l="en" lang="en">Month</span></span><select id="a-m" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
-        <label><span><span data-l="ko" lang="ko">일</span><span data-l="en" lang="en">Day</span></span><select id="a-d" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
-      </fieldset>
-      <label class="check leap" id="a-leap-row" hidden><input type="checkbox" id="a-leap"> <span data-l="ko" lang="ko">윤달이에요</span><span data-l="en" lang="en">Leap month</span></label>
-      <label class="field"><span><span data-l="ko" lang="ko">태어난 시간</span><span data-l="en" lang="en">Time of birth</span></span><input type="time" id="a-t" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" id="a-unknown"> <span data-l="ko" lang="ko">태어난 시간을 몰라요</span><span data-l="en" lang="en">I do not know my time of birth</span></label>
-      <p class="err" id="a-err" role="alert" hidden></p></div>
-      <div class="card form"><h2><span data-l="ko" lang="ko">둘째 사람</span><span data-l="en" lang="en">Second person</span></h2>
-      <div class="seg" role="radiogroup" aria-labelledby="b-cal-label">
-        <span class="sr" id="b-cal-label"><span data-l="ko" lang="ko">달력</span><span data-l="en" lang="en">Calendar</span></span>
-        <label><input type="radio" name="b-cal" value="solar" checked><span><span data-l="ko" lang="ko">양력</span><span data-l="en" lang="en">Solar</span></span></label>
-        <label><input type="radio" name="b-cal" value="lunar"><span><span data-l="ko" lang="ko">음력</span><span data-l="en" lang="en">Lunar</span></span></label>
-      </div>
-      <fieldset class="ymd">
-        <legend><span data-l="ko" lang="ko">생년월일</span><span data-l="en" lang="en">Date of birth</span></legend>
-        <label><span><span data-l="ko" lang="ko">년</span><span data-l="en" lang="en">Year</span></span><input type="number" id="b-y" inputmode="numeric" min="1900" max="2100" placeholder="1995" autocomplete="off" required></label>
-        <label><span><span data-l="ko" lang="ko">월</span><span data-l="en" lang="en">Month</span></span><select id="b-m" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
-        <label><span><span data-l="ko" lang="ko">일</span><span data-l="en" lang="en">Day</span></span><select id="b-d" required><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
-      </fieldset>
-      <label class="check leap" id="b-leap-row" hidden><input type="checkbox" id="b-leap"> <span data-l="ko" lang="ko">윤달이에요</span><span data-l="en" lang="en">Leap month</span></label>
-      <label class="field"><span><span data-l="ko" lang="ko">태어난 시간</span><span data-l="en" lang="en">Time of birth</span></span><input type="time" id="b-t" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" id="b-unknown"> <span data-l="ko" lang="ko">태어난 시간을 몰라요</span><span data-l="en" lang="en">I do not know my time of birth</span></label>
-      <p class="err" id="b-err" role="alert" hidden></p></div>
-      <button class="btn" type="submit"><span data-l="ko" lang="ko">궁합 보기</span><span data-l="en" lang="en">See the match</span></button>
-    </form>
-  </section>
-  <section class="result" id="match-result" aria-live="polite" hidden></section>
-  <noscript><p class="empty"><span data-l="ko" lang="ko">내용을 보려면 브라우저의 자바스크립트를 켜 주세요.</span><span data-l="en" lang="en">Please turn on JavaScript in your browser.</span></p></noscript>
-</main>
-<footer class="foot">
-  <p data-l="ko" lang="ko">풀이는 재미와 참고를 위한 것입니다. 중요한 결정의 근거로 삼지 마세요.</p><p data-l="en" lang="en">Readings are for fun and reference. Please do not base important decisions on them.</p>
-  <p data-l="ko" lang="ko">입력한 생일은 이 기기 밖으로 나가지 않습니다. 영상은 AI로 만듭니다.</p><p data-l="en" lang="en">The birthday you enter never leaves this device. Videos are made with AI.</p>
-  <p>© 2026 <span data-l="ko" lang="ko">여덟 글자</span><span data-l="en" lang="en">Eight Letters</span> · <a href="about.html"><span data-l="ko" lang="ko">소개와 계산 방식</span><span data-l="en" lang="en">About and how it is calculated</span></a> · <a href="https://eight-letters.github.io/app/"><span data-l="ko" lang="ko">오늘의 운세는 앱에서</span><span data-l="en" lang="en">Daily reading in the app</span></a></p>
-<p><span class="ver"><span data-l="ko" lang="ko">v2 디자인 시안</span><span data-l="en" lang="en">Design v2 (draft)</span> · <a href="../"><span data-l="ko" lang="ko">v1 보기</span><span data-l="en" lang="en">See v1</span></a></span></p>
-</footer>
-<script src="js/saju.js"></script>
-<script src="js/texts.js"></script>
-<script src="js/fortune.js"></script>
-<script src="js/app.js"></script>
+<body>
+<p style="font-family:sans-serif;padding:24px">이 디자인이 정식 버전이 되어 주소가 바뀌었습니다. This design is now the main version. <a href="../match.html">여덟 글자 · Eight Letters</a></p>
 </body>
 </html>
