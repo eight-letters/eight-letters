@@ -7,6 +7,8 @@
 //  - 입력한 시계 시간을 한국 표준시(UTC+9)로 보고 절기 시각과 비교한다. 경도 보정과 서머타임 보정은 하지 않는다.
 //  - 음력은 브라우저에 들어 있는 한국 음력(dangi) 달력으로 양력으로 바꾼다.
 //  - 태양 황경은 Meeus 의 간이식으로 구한다. 오차는 약 0.01도, 시간으로는 15분쯤이다.
+//  - 대운은 월주에서 한 칸씩 이어진다. 양의 해에 태어난 남성과 음의 해에 태어난 여성은 앞으로(순행), 그 반대는 거꾸로(역행) 간다.
+//    시작 나이는 태어난 때부터 다음(순행) 또는 앞(역행) 절기까지의 날수를 3으로 나눈 값이다 (3일 = 1년). 반올림하지 않고 지난 시간 그대로 쓴다.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Saju = factory();
@@ -176,7 +178,7 @@
     });
 
     return {
-      ok: true, solar: solar, lunar: lunar, pillars: pillars, sajuYear: ym.sajuYear,
+      ok: true, solar: solar, lunar: lunar, pillars: pillars, sajuYear: ym.sajuYear, birthMs: ms,
       dayMaster: day.s, elements: elements, counted: counted,
       notes: { boundary: boundary, lateNight: !unknown && hh === 23, unknownTime: unknown },
     };
@@ -190,6 +192,39 @@
     return { sajuYear: ym.sajuYear, s: ym.year.s, b: ym.year.b };
   }
 
+  // ----- 대운 -----
+  // 그 시각에서 가장 가까운 절기(달이 바뀌는 때)의 시각. dir: 1 이면 다음 절기, -1 이면 지난 절기.
+  function termBoundary(ms, dir) {
+    var tm = termMonth(ms), a = ms, b = ms;
+    do { a = b; b += dir * DAY_MS; } while (termMonth(b) === tm); // a 는 같은 달, b 는 다른 달
+    while (Math.abs(b - a) > 30000) { var mid = (a + b) / 2; if (termMonth(mid) === tm) a = mid; else b = mid; }
+    return (a + b) / 2;
+  }
+  var YEAR_MS = 365.2425 * DAY_MS;
+  // r: compute 의 결과, gender: 'm' | 'f', count: 몇 개까지 (기본 8)
+  // 결과: { forward, startAge(만 나이, 소수), cycles: [{ s, b, fromAge, fromYear, toYear }], approx(태어난 시간을 몰라 어림한 값인지) }
+  function luckCycles(r, gender, count) {
+    if (!r || !r.ok || (gender !== 'm' && gender !== 'f')) return null;
+    var yang = r.pillars.year.s % 2 === 0;
+    var forward = yang === (gender === 'm');
+    var days = Math.abs(termBoundary(r.birthMs, forward ? 1 : -1) - r.birthMs) / DAY_MS;
+    var startAge = days / 3;
+    var mi = mod(6 * r.pillars.month.s - 5 * r.pillars.month.b, 60), cycles = [];
+    for (var i = 0; i < (count || 8); i++) {
+      var k = mod(mi + (forward ? 1 : -1) * (i + 1), 60), from = startAge + 10 * i;
+      var y0 = new Date(r.birthMs + from * YEAR_MS + KST * 3600000).getUTCFullYear();
+      var y1 = new Date(r.birthMs + (from + 10) * YEAR_MS + KST * 3600000).getUTCFullYear();
+      cycles.push({ s: k % 10, b: k % 12, fromAge: from, fromYear: y0, toYear: y1 });
+    }
+    return { forward: forward, startAge: startAge, cycles: cycles, approx: !!r.notes.unknownTime };
+  }
+  // 그 시각(ms)에 몇 번째 대운인지. 아직 시작 전이면 -1, 마지막을 지났으면 마지막 번호.
+  function luckIndexAt(r, luck, ms) {
+    var age = (ms - r.birthMs) / YEAR_MS;
+    if (age < luck.startAge) return -1;
+    return Math.min(luck.cycles.length - 1, Math.floor((age - luck.startAge) / 10));
+  }
+
   // 오행 a 가 본 오행 b 의 관계: same(같음) output(내가 낳음) wealth(내가 이김) power(나를 이김) resource(나를 낳음)
   var RELATIONS = ['same', 'output', 'wealth', 'power', 'resource'];
   function relation(a, b) { return RELATIONS[mod(b - a, 5)]; }
@@ -200,7 +235,7 @@
   return {
     STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, STEM_ELEMENT: STEM_ELEMENT, BRANCH_ELEMENT: BRANCH_ELEMENT,
     MIN_YEAR: MIN_YEAR, MAX_YEAR: MAX_YEAR,
-    compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine,
+    compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
     lunarSupported: lunarSupported, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
     sunLongitude: sunLongitude, dayPillar: dayPillar, _kstToMs: kstToMs, _termMonth: termMonth,
   };

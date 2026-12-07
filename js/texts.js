@@ -150,6 +150,34 @@
     },
   };
 
+  // 대운: 내 일간의 오행이 본 대운 천간 오행의 관계 5가지
+  var luckTexts = {
+    ko: {
+      relation: {
+        same: { title: '내 힘이 붙는 10년', body: '나와 같은 기운이 흐르는 시기입니다. 스스로 서고 싶은 마음이 커지고, 뜻이 맞는 사람이 곁에 모이기 쉽습니다. 혼자 다 하려 하기보다 함께할 사람을 두면 더 멀리 갑니다.' },
+        output: { title: '꺼내 보이는 10년', body: '내 기운이 밖으로 흘러나가는 시기입니다. 배운 것을 써 보고, 만들고, 표현하는 일에 힘이 실립니다. 벌이는 일이 많아지기 쉬우니 쉬는 리듬을 함께 만들어 두세요.' },
+        wealth: { title: '거두고 챙기는 10년', body: '내가 다루고 거두는 기운의 시기입니다. 해 온 일의 결과가 눈에 보이고, 현실적인 목표가 잘 맞습니다. 다 채우려 하기보다 지킬 수 있는 만큼을 정하면 편안합니다.' },
+        power: { title: '자리를 맡는 10년', body: '나를 다듬는 기운의 시기입니다. 맡는 역할과 지킬 약속이 늘 수 있습니다. 무겁게 느껴질 때도 있지만 그만큼 믿음이 쌓입니다. 쉬는 시간을 먼저 정해 두세요.' },
+        resource: { title: '배우고 채우는 10년', body: '나를 도와주는 기운의 시기입니다. 배움과 준비, 도움을 받는 일에 좋습니다. 생각에 머물기 쉬우니 작은 실행을 곁들이면 채운 것이 내 것이 됩니다.' },
+      },
+      ask: '대운의 방향은 옛 규칙에 따라 태어난 해와 성별로 정합니다. 성별을 골라 주세요.',
+      note: '대운은 10년마다 바뀌는 큰 흐름입니다. 태어난 달의 기둥에서 한 칸씩 이어집니다. 시작 나이는 만 나이로 적었고, 계산 방식에 따라 한두 해 달라질 수 있습니다. 좋고 나쁨이 아니라 그 시기의 분위기로 읽어 주세요.',
+      approx: '태어난 시간을 몰라 낮 12시로 어림했습니다. 시작 때가 한두 달 다를 수 있습니다.',
+    },
+    en: {
+      relation: {
+        same: { title: 'Ten years of standing on your own', body: 'This period carries the same energy as yours. The wish to stand on your own grows, and like-minded people gather easily. You go further with companions than by doing everything alone.' },
+        output: { title: 'Ten years of showing your work', body: 'Your energy flows outward in this period. Using what you learned, making things and expressing yourself all gain strength. You may take on a lot, so build a rhythm of rest alongside it.' },
+        wealth: { title: 'Ten years of gathering', body: 'This period carries the energy you handle and harvest. Results of your work become visible and practical goals fit well. Setting an amount you can keep, rather than filling everything, keeps it comfortable.' },
+        power: { title: 'Ten years of holding a post', body: 'This period carries the energy that shapes you. Roles and promises may grow. It can feel heavy at times, but trust builds up just as much. Decide your rest time first.' },
+        resource: { title: 'Ten years of learning and refilling', body: 'This period carries the energy that supports you. It is good for learning, preparing and receiving help. It is easy to stay in thought, so add small actions and what you take in becomes yours.' },
+      },
+      ask: 'By the old rule, the direction of the cycles depends on your birth year and gender. Please choose one.',
+      note: 'The ten-year cycle (Daeun) is a broad flow that changes every ten years, moving one step at a time from your month pillar. Starting ages are given as your actual age and may differ by a year or two between methods. Read it as the mood of a period, not as good or bad.',
+      approx: 'Your birth time is unknown, so noon was used. The start may be off by a month or two.',
+    },
+  };
+
   // 궁합: 첫 사람(A)의 일간 오행이 본 둘째 사람(B)의 일간 오행 관계 5가지 + 천간합
   // good: 잘 맞는 점, try: 함께 해 보기
   var matchTexts = {
@@ -173,5 +201,5 @@
     },
   };
 
-  return { names: names, dayMasters: dayMasters, elementTexts: elementTexts, yearTexts: yearTexts, matchTexts: matchTexts };
+  return { names: names, dayMasters: dayMasters, elementTexts: elementTexts, yearTexts: yearTexts, luckTexts: luckTexts, matchTexts: matchTexts };
 });

@@ -222,6 +222,49 @@
         : tr('사주에서 해는 입춘(2월 4일 무렵)에 바뀝니다.', 'In Saju the year changes at Ipchun, around 4 February.') }));
   }
 
+  // ---------- 대운 ----------
+  // 대운: 10년마다 바뀌는 흐름. 방향을 정하려면 성별이 필요해서 이 칸에서만 묻는다. getG, setG 로 읽고 적는다.
+  function luckCard(r, getG, setG) {
+    var box = h('div', { class: 'card luck' }), sel = null;
+    function draw() {
+      var lt = T.luckTexts[lang()], L = S.luckCycles(r, getG());
+      clear(box);
+      if (!L) {
+        add(box, [
+          h('span', { class: 'badge', text: tr('대운 · 10년의 흐름', 'Daeun · ten-year cycles') }),
+          h('p', { text: lt.ask }),
+          h('div', { class: 'luckask' }, [['m', tr('남성', 'Male')], ['f', tr('여성', 'Female')]].map(function (x) {
+            return h('button', { type: 'button', onclick: function () { setG(x[0]); sel = null; draw(); }, text: x[1] });
+          })),
+          h('p', { class: 'small-note', text: tr('고른 내용은 이 기기 밖으로 나가지 않습니다.', 'Your choice never leaves this device.') }),
+        ]);
+        return;
+      }
+      var nowI = S.luckIndexAt(r, L, Date.now());
+      if (sel === null) sel = nowI < 0 ? 0 : nowI;
+      var c = L.cycles[sel], e = S.STEM_ELEMENT[c.s], rel = lt.relation[S.relation(S.STEM_ELEMENT[r.dayMaster], e)];
+      add(box, [
+        h('span', { class: 'badge', text: tr('대운 · 10년의 흐름', 'Daeun · ten-year cycles') + ' · ' + (L.forward ? tr('순행', 'forward') : tr('역행', 'backward')) }),
+        h('div', { class: 'luckrow' }, L.cycles.map(function (x, i) {
+          var age = Math.round(x.fromAge);
+          return h('button', { type: 'button', class: EL[S.STEM_ELEMENT[x.s]] + (i === nowI ? ' now' : ''), 'aria-pressed': i === sel ? 'true' : 'false',
+            'aria-label': tr(age + '세부터 ', 'From age ' + age + ' ') + pillarName(x) + (i === nowI ? tr(' (지금)', ' (now)') : ''),
+            onclick: function () { sel = i; draw(); } },
+            h('small', { text: tr(age + '세~', 'Age ' + age) }), h('i', { lang: 'zh-Hant', 'aria-hidden': 'true', text: S.STEMS[x.s] + S.BRANCHES[x.b] }), h('small', { text: String(x.fromYear) }));
+        })),
+        h('div', { class: 'luckday ' + EL[e], 'aria-live': 'polite' },
+          h('span', { class: 'badge ' + EL[e], text: c.fromYear + '~' + c.toYear + ' · ' + S.STEMS[c.s] + S.BRANCHES[c.b] + ' ' + pillarName(c) + tr(' 대운', ' cycle') + (sel === nowI ? tr(' · 지금', ' · now') : '') }),
+          h('h3', { text: rel.title }), h('p', { text: rel.body })),
+        h('p', { class: 'small-note', text: lt.note + (L.approx ? ' ' + lt.approx : '') }),
+        h('button', { type: 'button', class: 'linkbtn', onclick: function () { setG(null); sel = null; draw(); }, text: tr('성별 다시 고르기', 'Choose gender again') }),
+      ]);
+    }
+    draw();
+    return box;
+  }
+
+  var luckGender = null; // 대운 칸에서 고른 성별 ('m' | 'f'). 저장하지 않는다
+
   // ---------- 달력 ----------
   // 달마다 날짜와 그날의 일진을 보여 주고, 누른 날의 운세를 아래에 보여 준다. 일진은 그날 낮 12시로 구한다.
   // 좋은 날과 나쁜 날을 가르지 않는다. 색은 그날 천간의 오행일 뿐이다. 글과 고르는 규칙은 fortune.js (앱과 같음).
@@ -429,6 +472,8 @@
         imageSaver(function () { return drawCard(r); }, tr('사주 카드 미리보기', 'Chart card preview')),
         h('div', { class: 'grid2' }, personCard(r, true), elementsCard(r)),
         h('div', { class: 'grid2' }, yearCard(r), yearCard(r, true)),
+        h('div', { class: 'sec-title' }, h('h2', { text: tr('대운', 'Ten-year cycles') })),
+        luckCard(r, function () { return luckGender; }, function (g) { luckGender = g; }),
         h('div', { class: 'sec-title' }, h('h2', { text: tr('달력', 'Calendar') })),
         calendarCard(r),
         h('div', {},
@@ -442,6 +487,7 @@
       box.hidden = false;
     }
     function reset() {
+      luckGender = null; calFind = null; calState = null;
       current = null; store('session', KEY, null); form.reset(); setupFields('me'); showErr('me', null); render();
       $('me-y').focus();
     }
