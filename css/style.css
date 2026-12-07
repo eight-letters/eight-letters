@@ -177,3 +177,21 @@ td.han{font-family:var(--han);font-size:20px;font-weight:800;color:var(--e)}
 .more-fit dt{font-weight:800;font-size:13.5px;margin-top:10px}
 .more-fit dt:first-child{margin-top:0}
 .more-fit dd{margin:4px 0 0;font-size:14.5px;line-height:1.65}
+
+/* 달력 (홈의 결과 아래) */
+.calwrap{display:grid;gap:18px}
+@media(min-width:760px){.calwrap{grid-template-columns:minmax(0,420px) 1fr;align-items:start}}
+.calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calnav b{font-size:17px}
+.calnav button{width:44px;height:44px;border:1px solid var(--rule);border-radius:12px;background:none;font-size:22px;line-height:1;color:inherit;cursor:pointer}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calgrid.head{margin-bottom:4px}
+.calgrid.head span{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.calgrid button,.calgrid .off{min-height:50px;padding:5px 0 4px;border:1px solid transparent;border-radius:12px;background:var(--s);color:inherit;text-align:center;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.calgrid .off{background:none;color:var(--muted);cursor:default}
+.calgrid button span{display:block;line-height:1.2}
+.calgrid button i{display:block;font-style:normal;font-family:var(--han);font-size:12.5px;line-height:1.3;color:var(--e);font-weight:700}
+.calgrid button.now{border-color:var(--e);border-style:dashed}
+.calgrid button[aria-pressed="true"]{border:2px solid var(--e);padding:4px 0 3px}
+.callegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.calday h3{margin-top:10px}
