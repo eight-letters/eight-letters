@@ -232,10 +232,19 @@
   // 천간합: 甲己 乙庚 丙辛 丁壬 戊癸
   function stemsCombine(a, b) { return a !== b && mod(a - b, 5) === 0; }
 
+  // 지지 둘의 관계: same(같음) combine(육합: 子丑 寅亥 卯戌 辰酉 巳申 午未) triad(삼합: 申子辰 亥卯未 寅午戌 巳酉丑 가운데 둘) clash(충: 마주 보는 자리) none
+  function branchRelation(a, b) {
+    if (a === b) return 'same';
+    if (mod(a + b, 12) === 1) return 'combine';
+    if (mod(a - b, 4) === 0) return 'triad';
+    if (mod(a - b, 12) === 6) return 'clash';
+    return 'none';
+  }
+
   return {
     STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, STEM_ELEMENT: STEM_ELEMENT, BRANCH_ELEMENT: BRANCH_ELEMENT,
     MIN_YEAR: MIN_YEAR, MAX_YEAR: MAX_YEAR,
-    compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
+    compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
     lunarSupported: lunarSupported, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
     sunLongitude: sunLongitude, dayPillar: dayPillar, _kstToMs: kstToMs, _termMonth: termMonth,
   };

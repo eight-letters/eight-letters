@@ -542,12 +542,35 @@
       var key = S.stemsCombine(a.dayMaster, b.dayMaster) ? 'combine' : S.relation(S.STEM_ELEMENT[a.dayMaster], S.STEM_ELEMENT[b.dayMaster]);
       var A = tr('본인', 'the first person'), B = tr('상대방', 'the second person');
       // {A}, {B} 를 사람 이름으로 바꾼다. 문장 맨 앞에 오면 영어에서는 대문자로 시작한다.
-      function fill(s) {
+      // swap 이 참이면 {A} 자리에 상대방, {B} 자리에 본인을 넣는다 (오행 글에서 가진 쪽과 없는 쪽이 바뀔 때).
+      function fill(s, swap) {
         return s.replace(/\{([AB])\}/g, function (m, ph, at) {
-          var w = ph === 'A' ? A : B;
+          var w = (ph === 'A') !== !!swap ? A : B;
           return at === 0 || /[.!?]\s+$/.test(s.slice(0, at)) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
         });
       }
+      // 긴 풀이: 일간 관계에 더해 관계 속의 모습, 말, 다툼, 함께 할 일, 음양, 오행, 일지, 띠를 차례로 보여 준다.
+      var mm = T.matchMore[lang()], rel = mm.rel[key], da = a.pillars.day, db = b.pillars.day;
+      var fills = [];
+      for (var e = 0; e < 5; e++) {
+        if (a.elements[e] >= 2 && b.elements[e] === 0) fills.push(fill(mm.fill[e], false));
+        if (b.elements[e] >= 2 && a.elements[e] === 0) fills.push(fill(mm.fill[e], true));
+      }
+      if (!fills.length) fills = [mm.fillNone];
+      function sec(head, paras) { return [h('h4', { text: head })].concat(paras.map(function (p) { return h('p', { text: p }); })); }
+      var more = h('div', { class: 'more-read' },
+        h('h4', { text: mm.heads.love }),
+        h('p', {}, h('b', { text: tr('본인', 'First person') + ' · ' + stemName(da.s) + ' ' }), mm.love[da.s]),
+        h('p', {}, h('b', { text: tr('상대방', 'Second person') + ' · ' + stemName(db.s) + ' ' }), mm.love[db.s]),
+        sec(mm.heads.talk, [fill(rel.talk)]),
+        sec(mm.heads.clash, [fill(rel.clash)]),
+        sec(mm.heads.together, [fill(rel.together)]),
+        sec(mm.heads.care, [fill(rel.care)]),
+        sec(mm.heads.yy, [da.s % 2 === db.s % 2 ? mm.yy.same : mm.yy.diff]),
+        sec(mm.heads.fill, fills.slice(0, 2)),
+        sec(mm.heads.day + ' · ' + S.BRANCHES[da.b] + ' × ' + S.BRANCHES[db.b], [mm.day.intro + ' ' + mm.day[S.branchRelation(da.b, db.b)]]),
+        sec(mm.heads.year + ' · ' + S.BRANCHES[a.pillars.year.b] + ' × ' + S.BRANCHES[b.pillars.year.b], [mm.year.intro + ' ' + mm.year[S.branchRelation(a.pillars.year.b, b.pillars.year.b)]]),
+        sec(mm.heads.last, [fill(rel.last)]));
       clear(box);
       add(box, [
         h('div', { class: 'sec-title' }, h('h2', { text: tr('두 사람의 궁합', 'How you fit together') })),
@@ -558,7 +581,8 @@
           h('dl', { class: 'more-fit' },
             h('dt', { text: tr('잘 맞는 점', 'Where you fit') }), h('dd', { text: fill(mt[key].good) }),
             h('dt', { text: tr('함께 해 보기', 'Try together') }), h('dd', { text: fill(mt[key].try) })),
-          h('p', { class: 'small-note', style: 'text-align:center', text: mt.note })),
+          more,
+          h('p', { class: 'small-note', style: 'text-align:center', text: mm.note })),
         imageSaver(function () { return drawMatch(a, b, fill(mt[key].title), fill(mt[key].body)); }, tr('궁합 카드 미리보기', 'Match card preview')),
         h('div', { class: 'grid2' }, personCard(a, false), personCard(b, false)),
         (function () { var na = notesFor(a, tr('본인', 'First person')), nb = notesFor(b, tr('상대방', 'Second person')); return na || nb ? h('div', {}, na, nb) : null; })(),

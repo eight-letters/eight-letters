@@ -201,5 +201,175 @@
     },
   };
 
-  return { names: names, dayMasters: dayMasters, elementTexts: elementTexts, yearTexts: yearTexts, luckTexts: luckTexts, matchTexts: matchTexts };
+  // 궁합 풀이를 길게: 일간 관계(matchTexts)에 더해 보여 주는 글.
+  //   talk, clash, together, last : 일간 관계 여섯 가지마다 (말이 오갈 때, 부딪힐 때, 함께 하면 좋은 일, 한마디)
+  //   love[일간 10]               : 관계 속에서 그 사람이 보이는 모습
+  //   yy                          : 두 일간의 음양이 같을 때와 다를 때
+  //   fill[오행 5], fillNone      : 한 사람에게 없는 오행을 다른 사람이 넉넉히 가졌을 때. {A} 가 가진 쪽, {B} 가 없는 쪽
+  //   day, year                   : 일지끼리, 띠끼리의 관계 (same, combine 육합, triad 삼합, clash 충, none)
+  // {A}, {B} 뒤의 조사는 이, 은, 을, 의, 에게, 도 만 쓴다 (앱이 받침에 맞춰 바꿀 수 있는 것).
+  function swapAB(o) {
+    var r = {};
+    Object.keys(o).forEach(function (k) { r[k] = o[k].replace(/\{([AB])\}/g, function (m, p) { return p === 'A' ? '{B}' : '{A}'; }); });
+    return r;
+  }
+  var matchMoreKo = {
+    heads: { love: '관계 속의 두 사람', talk: '말이 오갈 때', clash: '부딪힐 때', together: '함께 하면 좋은 일', yy: '음양의 박자', fill: '오행으로 보면', day: '일지로 보면', year: '띠로 보면', last: '한마디' },
+    note: '궁합 풀이는 두 사람의 일간을 중심으로 음양, 오행, 일지, 띠를 함께 견주어 본 것입니다. 좋고 나쁨을 가르는 점수가 아니라, 서로를 이해하는 실마리로 읽어 주세요.',
+    rel: {
+      combine: {
+        talk: '두 사람은 말하는 방식이 꽤 다릅니다. 한 사람이 결론부터 꺼내면 다른 사람은 과정부터 풀어 가는 식입니다. 그런데도 이야기를 나누다 보면 묘하게 빈 곳이 채워집니다. 서로의 말을 끝까지 듣고 나서 "그러니까 이런 뜻이지?" 하고 한 번 되물어 보세요. 다르게 말해도 같은 곳을 보고 있었다는 것을 자주 알게 됩니다. 급할 때일수록 짧은 글보다 얼굴을 보고 이야기하는 편이 잘 맞습니다.',
+        clash: '끌림이 큰 만큼 기대도 커지기 쉽습니다. "이 정도는 알아주겠지" 하고 넘긴 일이 쌓이면 서운함이 한꺼번에 나옵니다. 다툼이 생기면 누가 옳은지를 가리기보다 무엇이 서운했는지를 먼저 말해 보세요. 서로 다른 사람이라는 것을 다시 떠올리면 화가 금방 가라앉습니다. 하루를 넘기지 않고 풀되, 감정이 높을 때는 잠깐 쉬었다가 이야기하는 것이 좋습니다.',
+        together: '역할이 나뉘는 일을 함께 하면 두 사람의 장점이 잘 드러납니다. 한 사람이 계획을 세우고 다른 사람이 분위기를 만드는 여행, 한 사람이 재료를 고르고 다른 사람이 요리하는 저녁이 그렇습니다. 처음 해 보는 일에 함께 도전하는 것도 좋습니다. 서로 다른 눈으로 본 것을 나누다 보면 같은 하루가 두 배로 풍성해집니다.',
+        last: '다르기 때문에 끌리고, 다르기 때문에 가끔 어렵습니다. 그 다름을 고치려 하지 않고 재미있어할 때 이 짝은 가장 빛납니다.',
+      },
+      same: {
+        talk: '두 사람은 말의 속도와 결이 비슷합니다. 한 사람이 말을 꺼내면 다른 사람이 뒷말을 이어 갈 만큼 잘 통합니다. 다만 비슷하다 보니 "말 안 해도 알겠지" 하고 넘어가는 일이 생깁니다. 중요한 이야기일수록 소리 내어 확인해 보세요. 같은 생각인 줄 알았던 일에서 작은 차이를 찾으면 오히려 이야기가 깊어집니다. 고민을 나눌 때는 해결책보다 맞장구가 먼저 힘이 됩니다.',
+        clash: '닮은 사람끼리는 부딪힐 때도 같은 방식으로 부딪힙니다. 둘 다 물러서지 않거나, 둘 다 입을 닫아 버리기 쉽습니다. 먼저 손을 내미는 쪽이 지는 것이 아니라는 약속을 미리 해 두면 좋습니다. 상대의 고집에서 내 모습이 보인다면 그만큼 이해하기도 쉽습니다. 같은 자리를 두고 겨루기보다 각자 잘하는 몫을 나누면 다툴 일이 줄어듭니다.',
+        together: '취향이 비슷해 무엇을 해도 편안합니다. 좋아하는 곳을 다시 찾아가거나 같은 취미를 오래 이어 가는 일이 잘 맞습니다. 여기에 가끔 낯선 것을 하나씩 더해 보세요. 가 보지 않은 동네를 걷거나 둘 다 처음인 수업을 들어 보는 식입니다. 익숙함 위에 새로움이 얹히면 닮은 두 사람의 시간이 지루해지지 않습니다.',
+        last: '거울처럼 닮은 사이는 편안함이 가장 큰 선물입니다. 편안함에 기대되, 서로를 당연하게 여기지 않는 마음만 지키면 됩니다.',
+      },
+      output: {
+        talk: '{A}은 먼저 묻고 챙기는 말을 자주 하고, {B}은 그 말에 힘을 얻어 자기 이야기를 꺼냅니다. 이야기의 흐름이 자연스럽게 {A}에게서 {B}에게 흐릅니다. 그러다 보면 {A}의 속마음은 뒤로 밀리기 쉽습니다. {B}이 "오늘은 어땠어?" 하고 먼저 물어 주는 것만으로도 균형이 잡힙니다. {A}은 조언을 건네기 전에, 조언을 바라는지 그냥 들어 주기를 바라는지 한 번 물어보세요.',
+        clash: '{A}은 주는 만큼 알아주기를 바라고, {B}은 받는 것에 익숙해져 고마움을 말로 꺼내지 않게 되기 쉽습니다. 서운함은 대개 여기서 시작됩니다. {A}은 힘들 때 힘들다고 말해도 괜찮습니다. 참다가 한꺼번에 말하면 듣는 쪽은 영문을 모릅니다. {B}은 챙김이 간섭처럼 느껴질 때 짜증을 내기보다 "여기까지는 내가 해 볼게" 하고 선을 부드럽게 알려 주세요.',
+        together: '{B}이 새로 시작하는 일을 {A}이 곁에서 거들 때 두 사람의 호흡이 가장 좋습니다. 함께 배우거나 무엇을 만들어 가는 일이 잘 맞습니다. 가끔은 자리를 바꿔 보세요. {B}이 하루를 통째로 계획하고 {A}은 따라가기만 하는 날을 만드는 것입니다. 받는 기쁨을 {A}도 누려 보면 주는 마음이 더 오래갑니다.',
+        last: '주는 사람과 받는 사람이 정해진 듯 보여도, 고마움이 오가는 한 이 흐름은 둘 모두를 키웁니다. 가끔은 흐름을 거꾸로 돌려 보세요.',
+      },
+      wealth: {
+        talk: '{A}은 결론과 방향을 먼저 말하는 편이고, {B}은 그 말을 듣고 자기 생각을 맞춰 보는 편입니다. 일이 빨리 정해지는 것은 좋지만 {B}의 말이 줄어들 수 있습니다. {A}은 의견을 내기 전에 "너는 어떻게 하고 싶어?" 하고 먼저 물어보세요. {B}은 다 정해진 뒤에 말하기보다 생각이 덜 익었더라도 중간에 꺼내는 편이 좋습니다. 속도가 다를 뿐 틀린 것이 아니라는 점을 서로 기억해 주세요.',
+        clash: '{A}은 답답함을, {B}은 눌리는 느낌을 받을 때 부딪힙니다. {A}의 "이렇게 하자"가 {B}에게는 "네 생각은 필요 없어"로 들릴 수 있습니다. 다툼이 생기면 {A}은 목소리를 낮추고 기다리는 시간을 가져 보세요. {B}은 물러서서 참기보다 싫은 것과 괜찮은 것을 또렷하게 말해 주세요. 정하는 사람을 일마다 바꿔 보는 것도 좋은 방법입니다.',
+        together: '목표가 뚜렷한 일을 함께 하면 잘 굴러갑니다. {A}이 큰 그림을 잡고 {B}이 빠진 곳을 살피는 식입니다. 짐 정리, 여행 준비, 함께 모으는 저축 같은 일이 그렇습니다. 쉬는 날만큼은 {B}이 고른 대로 따라가 보세요. {A}이 한 걸음 뒤에서 걷는 날이 있어야 {B}의 취향이 드러나고 둘의 균형도 맞춰집니다.',
+        last: '이끄는 힘과 맞춰 주는 힘이 만나면 멀리 갑니다. 이끄는 쪽이 자주 묻고, 따르는 쪽이 분명히 말할수록 좋은 짝이 됩니다.',
+      },
+    },
+    love: [
+      '곧게 뻗는 큰 나무처럼, 마음을 정하면 한결같이 지키려는 사람입니다. 앞장서서 이끌고 책임지려는 마음이 큽니다. 굽히는 것을 어려워해 사과가 늦어질 때가 있습니다. 믿고 맡겨 주는 말에 가장 힘을 얻습니다.',
+      '덩굴과 풀꽃처럼 부드럽게 다가가 상대에게 맞춰 주는 사람입니다. 분위기를 살피고 곁을 지키는 힘이 좋습니다. 맞추다 보면 정작 자기 바람을 말하지 못할 때가 있습니다. "너는 어떻게 하고 싶어?"라는 물음이 큰 선물이 됩니다.',
+      '한낮의 해처럼 마음을 숨기지 않고 환하게 표현하는 사람입니다. 좋아하면 좋아한다고 말하고, 함께 있는 자리를 밝게 만듭니다. 기분이 얼굴에 바로 드러나 오해를 살 때도 있습니다. 반응해 주고 함께 웃어 주는 사람 곁에서 가장 빛납니다.',
+      '촛불처럼 조용하고 따뜻하게 한 사람을 오래 비추는 사람입니다. 작은 변화도 알아채고 세심하게 챙깁니다. 서운함을 속에 오래 품을 때가 있어, 마음을 말로 꺼내는 연습이 도움이 됩니다. 다정한 말 한마디를 오래 기억합니다.',
+      '큰 산처럼 자리를 지키며 묵묵히 받쳐 주는 사람입니다. 쉽게 흔들리지 않아 곁에 있으면 든든합니다. 표현이 적어 무심해 보일 때가 있지만 마음은 깊습니다. 재촉하지 않고 기다려 주는 사람에게 천천히 속을 엽니다.',
+      '기름진 밭처럼 상대를 품고 길러 주는 사람입니다. 필요한 것을 먼저 알아채 챙기고, 일상을 편안하게 만듭니다. 걱정이 많아 혼자 속을 끓일 때가 있습니다. 고맙다는 말과 "덕분이야"라는 말이 큰 힘이 됩니다.',
+      '단단한 쇠처럼 맺고 끊음이 분명하고 의리를 지키는 사람입니다. 좋고 싫음을 돌려 말하지 않아 믿음이 갑니다. 말이 곧아 차갑게 들릴 때가 있으니 한 박자 부드럽게 건네면 좋습니다. 약속을 지키는 모습에 마음을 엽니다.',
+      '잘 다듬은 보석처럼 섬세하고 기준이 또렷한 사람입니다. 작은 정성과 예의를 소중히 여기고, 상대를 꼼꼼히 챙깁니다. 예민한 만큼 상처도 쉽게 받아 마음을 닫을 때가 있습니다. 존중하는 말투와 사소한 배려에 크게 움직입니다.',
+      '넓은 바다처럼 품이 크고 생각이 자유로운 사람입니다. 상대를 가두지 않고 있는 그대로 받아들입니다. 흘러가는 대로 두다 보면 무심해 보일 때가 있습니다. 함께 새로운 곳을 보고 이야기를 나누는 시간에 가까워집니다.',
+      '봄비처럼 조용히 스며들어 마음을 적시는 사람입니다. 상대의 기분을 잘 읽고 말없이 위로할 줄 압니다. 생각이 많아 혼자 앞서 걱정할 때가 있습니다. 안심시켜 주는 말과 꾸준한 연락이 편안함을 줍니다.',
+    ],
+    yy: {
+      same: '두 사람의 일간은 음양이 같습니다. 움직이는 박자와 쉬는 박자가 비슷해 생활의 리듬을 맞추기 쉽습니다. 대신 둘이 함께 달리거나 함께 가라앉기 쉽습니다. 한 사람이 지칠 때 다른 사람이 일부러 쉬어 가자고 말해 주면 좋습니다.',
+      diff: '두 사람의 일간은 음양이 다릅니다. 한 사람이 밖으로 나설 때 다른 사람은 안을 살피는 식으로 박자가 엇갈립니다. 이 엇갈림 덕분에 서로의 빈 곳이 채워집니다. 박자가 다르다는 것을 알고 기다려 주면 좋은 균형이 됩니다.',
+    },
+    fill: [
+      '{B}의 여덟 글자에는 목(木)이 보이지 않고 {A}에게는 넉넉합니다. 시작하고 뻗어 가는 힘을 {A}이 보태 줄 수 있습니다. 망설여지는 일 앞에서 {A}의 "일단 해 보자"가 {B}에게 도움이 됩니다.',
+      '{B}의 여덟 글자에는 화(火)가 보이지 않고 {A}에게는 넉넉합니다. 드러내고 표현하는 힘을 {A}이 보태 줄 수 있습니다. {A}의 밝은 표현이 {B}의 마음을 밖으로 꺼내 줍니다.',
+      '{B}의 여덟 글자에는 토(土)가 보이지 않고 {A}에게는 넉넉합니다. 받쳐 주고 중심을 잡는 힘을 {A}이 보태 줄 수 있습니다. 마음이 흔들릴 때 {A}의 차분함이 {B}에게 기댈 자리가 됩니다.',
+      '{B}의 여덟 글자에는 금(金)이 보이지 않고 {A}에게는 넉넉합니다. 정리하고 매듭짓는 힘을 {A}이 보태 줄 수 있습니다. 일이 늘어질 때 {A}의 결단이 {B}의 짐을 덜어 줍니다.',
+      '{B}의 여덟 글자에는 수(水)가 보이지 않고 {A}에게는 넉넉합니다. 생각하고 헤아리는 힘을 {A}이 보태 줄 수 있습니다. 서두르게 될 때 {A}의 깊은 생각이 {B}에게 쉼표가 됩니다.',
+    ],
+    fillNone: '두 사람의 오행을 나란히 놓고 보면, 한 사람에게 없는 기운을 다른 사람이 넉넉히 가진 곳이 눈에 띄지 않습니다. 모자란 곳을 채워 준다기보다 비슷한 것을 나누어 가진 사이입니다. 그만큼 함께 새로운 기운을 찾아 나서는 일이 도움이 됩니다.',
+    day: {
+      intro: '일지는 태어난 날의 아래 글자로, 가까운 사이에서 드러나는 속마음과 생활 습관을 뜻합니다.',
+      same: '두 사람은 일지가 같습니다. 쉬는 방식과 편안해하는 자리가 닮아 함께 지내기 편합니다. 닮은 만큼 같은 일에 함께 예민해질 수 있으니, 그럴 때는 한 사람이 먼저 숨을 고르면 됩니다.',
+      combine: '두 사람의 일지는 옛날부터 "육합"이라 부르는 짝입니다. 함께 지낼수록 손발이 맞고, 집 안의 일을 자연스럽게 나누게 됩니다. 편안함에 익숙해져 표현이 줄지 않도록 고맙다는 말을 아끼지 마세요.',
+      triad: '두 사람의 일지는 "삼합"으로 묶이는 사이입니다. 바라보는 방향이 비슷해 같은 목표를 두고 힘을 모으기 좋습니다. 함께 무언가를 이루어 갈 때 사이가 더 단단해집니다. 일 이야기만 하다 마음 이야기를 놓치지 않도록 해 주세요.',
+      clash: '두 사람의 일지는 서로 마주 보는 자리("충")에 있습니다. 생활 습관이나 쉬는 방식이 달라 처음에는 낯설 수 있습니다. 나쁘다는 뜻이 아니라 서로에게 없는 반대쪽을 가졌다는 뜻입니다. 잠드는 시간이나 정리하는 방식 같은 작은 규칙을 미리 정해 두면 한결 편안합니다.',
+      none: '두 사람의 일지는 특별히 묶이거나 마주 보는 자리가 아닙니다. 서로의 생활 방식에 크게 끌리지도, 크게 걸리지도 않는 담담한 사이입니다. 그만큼 함께 지내는 방식을 두 사람이 바라는 대로 만들어 갈 수 있습니다. 좋아하는 하루의 모습을 서로 이야기해 보세요.',
+    },
+    year: {
+      intro: '띠는 태어난 해의 아래 글자로, 바깥에서 사람을 대하고 어울리는 모습을 뜻합니다.',
+      same: '두 사람은 띠가 같습니다. 세상을 보는 눈높이가 비슷해 이야기가 잘 통합니다. 친구 같은 편안함이 이 사이의 바탕이 됩니다.',
+      combine: '두 사람의 띠는 "육합"으로 짝이 되는 사이입니다. 처음 만났을 때부터 왠지 편안하게 느껴지는 조합입니다. 여럿이 함께하는 자리에서도 서로를 자연스럽게 받쳐 줍니다.',
+      triad: '두 사람의 띠는 "삼합"으로 묶이는 사이입니다. 어울리는 사람들과 좋아하는 분위기가 비슷해 함께 다니기 좋습니다. 친구와 가족 사이에서도 잘 섞이는 조합으로 여겨 왔습니다.',
+      clash: '두 사람의 띠는 서로 마주 보는 자리("충")에 있습니다. 사람을 사귀는 방식이나 바깥 활동의 취향이 다를 수 있습니다. 옛날에는 조심하라고 했지만, 띠 하나로 사이가 정해지지는 않습니다. 서로의 친구와 모임을 존중해 주면 충분합니다.',
+      none: '두 사람의 띠는 특별히 묶이거나 마주 보는 자리가 아닙니다. 띠만으로는 끌림도 걸림도 크지 않은 무난한 사이입니다. 두 사람이 함께 쌓아 가는 시간이 이 부분을 채워 갑니다.',
+    },
+  };
+  var matchMoreEn = {
+    heads: { love: 'The two of you in a relationship', talk: 'When you talk', clash: 'When you clash', together: 'Good things to do together', yy: 'Yin and yang rhythm', fill: 'Through the five elements', day: 'Through the day branch', year: 'Through the year animal', last: 'One last word' },
+    note: 'This reading centers on the two day masters and also compares yin and yang, the five elements, the day branches and the year animals. It is not a score of good and bad. Read it as a clue for understanding each other.',
+    rel: {
+      combine: {
+        talk: 'You two speak in quite different ways. One starts from the conclusion while the other walks through the story first. Even so, the gaps somehow fill in as you talk. Listen to the end and then ask once, "So you mean this?" You will often find you were looking at the same place in different words. When things are urgent, talking face to face suits you better than short messages.',
+        clash: 'Strong attraction easily brings high expectations. Small things you let pass, thinking the other would surely notice, pile up and come out all at once. When a quarrel starts, say what hurt before deciding who is right. Remembering that you are different people cools the anger quickly. Try to settle it within the day, but take a short break first when feelings run high.',
+        together: 'Your strengths show when the task has separate roles. A trip where one plans and the other sets the mood, or a dinner where one picks the ingredients and the other cooks. Trying something new together is also good. Sharing what each of you saw through different eyes makes the same day twice as rich.',
+        last: 'You attract each other because you differ, and it is sometimes hard for the same reason. This pair shines most when you enjoy the difference instead of fixing it.',
+      },
+      same: {
+        talk: 'You two speak at a similar pace and in a similar tone. One starts a sentence and the other can finish it. Because you are alike, you sometimes skip things, thinking it goes without saying. Say important things out loud and check. Finding a small difference where you assumed agreement often deepens the talk. When sharing a worry, a nod helps before a solution does.',
+        clash: 'Similar people clash in the same way. Both refuse to step back, or both go silent. It helps to agree in advance that reaching out first is not losing. If you see yourself in the stubbornness of the other, it is also easier to understand. Sharing out what each does well, instead of competing for the same spot, leaves less to fight about.',
+        together: 'Your tastes are close, so almost anything feels easy. Going back to a favorite place or keeping the same hobby for years suits you. Add something unfamiliar now and then. Walk a neighborhood you have never visited, or take a class that is new to both. A little novelty on top of the familiar keeps the time of two similar people from going flat.',
+        last: 'For a pair as alike as a mirror, ease is the greatest gift. Lean on that ease, and simply keep from taking each other for granted.',
+      },
+      output: {
+        talk: '{A} often asks and looks after first, and {B} gains strength from it and opens up. The talk naturally flows from {A} to {B}. Along the way the feelings of {A} can be pushed to the back. Balance returns when {B} simply asks first, "How was your day?" Before giving advice, {A} can ask once whether advice is wanted or just a listening ear.',
+        clash: '{A} hopes the giving will be noticed, while {B} gets used to receiving and stops saying thanks out loud. Most hurt starts here. {A} may say so when things are hard. Holding it in and saying it all at once leaves the listener puzzled. When care feels like interference, {B} can gently mark the line with "I will try this part myself" instead of snapping.',
+        together: 'You work best when {A} helps beside something {B} is newly starting. Learning together or making something together suits you. Switch places now and then. Make a day where {B} plans everything and {A} only follows. When {A} also enjoys receiving, the giving heart lasts longer.',
+        last: 'It may look as if giver and receiver are fixed, but as long as thanks go back and forth this flow grows both of you. Turn the flow around sometimes.',
+      },
+      wealth: {
+        talk: '{A} tends to state the conclusion and direction first, and {B} tends to listen and fit their own thoughts to it. Things get decided fast, but {B} may speak less. Before giving an opinion, {A} can ask first, "What would you like to do?" {B} does better to speak up midway, even with half-formed thoughts, than after everything is settled. Remember that you differ in pace, not in being right.',
+        clash: 'You clash when {A} feels held back and {B} feels pressed down. A "let us do it this way" from {A} can sound like "your view is not needed" to {B}. In a quarrel, {A} can lower the voice and allow some waiting time. {B} can say clearly what is fine and what is not, instead of stepping back and enduring. Taking turns as the one who decides, task by task, also works well.',
+        together: 'Things with a clear goal run well for you. {A} holds the big picture and {B} checks what is missing. Sorting the house, preparing a trip or saving together are like that. On days off, follow what {B} picks. The tastes of {B} show, and your balance evens out, only when there are days {A} walks one step behind.',
+        last: 'A leading force and a fitting force go far together. The more the one who leads asks, and the more the one who follows speaks plainly, the better the pair.',
+      },
+    },
+    love: [
+      'Like a tall tree growing straight, this person keeps to a decision once the heart is set. They like to lead and take responsibility. Bending is hard for them, so apologies can come late. Words of trust give them the most strength.',
+      'Like a vine or a wildflower, this person approaches softly and adapts to the other. They read the mood and stay close. While adapting, they may not say what they themselves want. The question "What would you like?" is a great gift to them.',
+      'Like the midday sun, this person shows feelings openly and brightly. They say so when they like someone and light up the room. Their mood shows on the face at once, which can cause misunderstanding. They shine most beside someone who responds and laughs along.',
+      'Like a candle, this person quietly and warmly lights one person for a long time. They notice small changes and care in detail. They can hold a hurt inside for long, so practicing saying it helps. They remember one kind word for a long time.',
+      'Like a great mountain, this person stays in place and supports without a word. They are not easily shaken, so being near them feels safe. They show little and may seem indifferent, but the heart is deep. They open slowly to someone who waits without pushing.',
+      'Like fertile soil, this person holds and raises the other. They notice what is needed first and make daily life comfortable. They worry a lot and may stew alone. "Thank you" and "It is because of you" give them great strength.',
+      'Like solid iron, this person is clear-cut and loyal. They do not talk around likes and dislikes, which builds trust. Their straight words can sound cold, so a softer beat helps. They open up to someone who keeps promises.',
+      'Like a well-cut gem, this person is delicate with clear standards. They value small care and manners and look after the other closely. Being sensitive, they are easily hurt and may close up. A respectful tone and small kindnesses move them greatly.',
+      'Like the wide sea, this person has a big embrace and a free mind. They do not confine the other and accept them as they are. Letting things flow, they can seem indifferent. They grow close through seeing new places and talking together.',
+      'Like spring rain, this person soaks in quietly and soothes the heart. They read moods well and comfort without words. They think a lot and may worry ahead alone. Reassuring words and steady contact bring them ease.',
+    ],
+    yy: {
+      same: 'Your day masters share the same yin or yang. Your pace of moving and resting is similar, so daily rhythm is easy to match. In return, you tend to run together or sink together. When one is tired, it helps if the other suggests a rest on purpose.',
+      diff: 'Your day masters differ in yin and yang. When one steps outward the other looks inward, so your beats are offset. Thanks to this offset, each fills the gaps of the other. Knowing the beats differ and waiting for each other makes a good balance.',
+    },
+    fill: [
+      'Wood does not appear in the eight letters of {B}, while {A} has plenty. {A} can add the force of starting and reaching out. Before something that causes hesitation, a "let us just try" from {A} helps {B}.',
+      'Fire does not appear in the eight letters of {B}, while {A} has plenty. {A} can add the force of showing and expressing. The bright expression of {A} draws the feelings of {B} out.',
+      'Earth does not appear in the eight letters of {B}, while {A} has plenty. {A} can add the force of supporting and centering. When the mind wavers, the calm of {A} becomes a place for {B} to lean.',
+      'Metal does not appear in the eight letters of {B}, while {A} has plenty. {A} can add the force of sorting and finishing. When things drag on, the decisiveness of {A} lightens the load of {B}.',
+      'Water does not appear in the eight letters of {B}, while {A} has plenty. {A} can add the force of thinking and weighing. When rushing, the deep thought of {A} becomes a pause for {B}.',
+    ],
+    fillNone: 'Placing your five elements side by side, there is no clear spot where one lacks an element that the other has in plenty. Instead of filling gaps, you hold similar things in common. That makes it helpful to go looking for new energy together.',
+    day: {
+      intro: 'The day branch is the lower letter of the birth day. It stands for the inner feelings and daily habits that show in a close relationship.',
+      same: 'You two share the same day branch. Your ways of resting and the places where you feel at ease are alike, so living side by side is comfortable. Being alike, you may both get sensitive over the same thing. Then one of you can take a breath first.',
+      combine: 'Your day branches form a pair long called a "six harmony". The longer you spend together, the better you work in step, and you share household tasks naturally. Do not let ease reduce expression. Be generous with thanks.',
+      triad: 'Your day branches belong to the same "three harmony" group. You look in a similar direction, so pooling strength for one goal works well. The bond grows firmer as you achieve things together. Take care not to talk only about tasks and miss the feelings.',
+      clash: 'Your day branches sit opposite each other, a "clash". Daily habits and ways of resting differ, which may feel strange at first. This does not mean bad. It means each holds the opposite side the other lacks. Small rules agreed in advance, such as bedtime or tidying, make things much easier.',
+      none: 'Your day branches neither join nor face each other. You are neither strongly drawn to nor strongly bothered by the daily ways of the other. That leaves you free to shape your life together as you both wish. Tell each other what a good day looks like.',
+    },
+    year: {
+      intro: 'The year animal is the lower letter of the birth year. It stands for how a person meets and mixes with others outside.',
+      same: 'You two share the same year animal. You see the world from a similar height, so talk flows. A friend-like ease is the base of this pair.',
+      combine: 'Your year animals form a "six harmony" pair. This is a match that somehow feels comfortable from the first meeting. In a group, you naturally support each other.',
+      triad: 'Your year animals belong to the same "three harmony" group. The people you mix with and the moods you like are similar, so going around together is easy. It has long been seen as a match that blends well among friends and family.',
+      clash: 'Your year animals sit opposite each other, a "clash". Your ways of making friends and tastes in outside activities may differ. Old sayings urged caution, but a year animal alone does not decide a relationship. Respecting the friends and gatherings of the other is enough.',
+      none: 'Your year animals neither join nor face each other. By the year animal alone, there is neither strong pull nor strong snag. The time you build together fills in this part.',
+    },
+  };
+  // care: 오래 가려면 (일간 관계마다)
+  var careKo = {
+    combine: '이 사이가 오래 가려면 다름을 숙제가 아니라 재산으로 여기는 마음이 필요합니다. 상대가 내 방식대로 하지 않는다고 서운해하기보다, 그 방식이 어디에서 왔는지 물어보세요. 각자 혼자 보내는 시간도 일부러 남겨 두면 좋습니다. 떨어져 있다가 다시 만났을 때 나눌 이야기가 생기고, 끌림도 새로워집니다. 한 해에 한 번쯤은 두 사람이 함께 정한 약속을 돌아보고 고쳐 보세요.',
+    same: '이 사이가 오래 가려면 닮음에만 기대지 않는 마음이 필요합니다. 둘 다 약한 부분은 같이 비어 있기 쉬우니, 그 자리는 함께 배우거나 주변의 도움을 받는 편이 좋습니다. 서로의 가장 든든한 편이 되어 주되, 가끔은 듣기 싫은 말도 솔직하게 해 주세요. 닮은 사람의 충고는 누구의 말보다 정확합니다. 각자의 친구와 취미를 따로 지켜 두면 함께하는 시간이 더 반가워집니다.',
+    output: '이 사이가 오래 가려면 주고받는 양을 가끔 헤아려 보는 마음이 필요합니다. {A}은 주는 일에서 보람을 얻지만, 자기 몫의 쉼과 즐거움도 챙겨야 지치지 않습니다. {B}은 받은 것을 크게 갚으려 하기보다 작게 자주 돌려주세요. 따뜻한 말 한마디, 먼저 건네는 안부가 그것입니다. {B}이 스스로 해낸 일을 {A}이 함께 기뻐해 줄 때, 이 관계는 기대는 사이에서 함께 자라는 사이가 됩니다.',
+    wealth: '이 사이가 오래 가려면 힘의 기울기를 가끔 살펴보는 마음이 필요합니다. {A}은 잘 이끄는 만큼 책임도 혼자 지려 하기 쉬우니, 짐을 나누는 법을 익혀 보세요. {B}은 맞춰 주는 데 익숙해져 자기 바람을 잊지 않도록, 하고 싶은 일을 먼저 꺼내는 연습이 도움이 됩니다. 큰일은 함께 정하고 작은 일은 번갈아 정하는 규칙을 두면 편안합니다. 서로의 방식을 고치기보다 고마워할 때 균형이 잡힙니다.',
+  };
+  var careEn = {
+    combine: 'For this pair to last, treat your differences as an asset, not as homework. Instead of feeling hurt that the other does not do things your way, ask where their way comes from. Leave some time for each of you to be alone on purpose. Meeting again after time apart gives you stories to share and renews the attraction. About once a year, look back at the promises you made together and adjust them.',
+    same: 'For this pair to last, do not lean on likeness alone. Where both of you are weak, the same spot tends to stay empty, so learn it together or accept help from people around you. Be the firmest ally of each other, and sometimes say honestly what is hard to hear. Advice from someone so alike is more accurate than anyone else could give. Keeping your own friends and hobbies makes the time together more welcome.',
+    output: 'For this pair to last, weigh now and then how much goes each way. {A} finds meaning in giving, but needs a share of rest and joy to keep from wearing out. {B} does better to give back small and often than to repay in one large gesture. A warm word or asking first how things are is enough. When {A} is glad about what {B} achieves alone, this bond turns from leaning into growing together.',
+    wealth: 'For this pair to last, check the tilt of power now and then. {A} leads well and so tends to carry the responsibility alone. Learn to share the load. {B} is used to fitting in, so practicing saying first what they want keeps their own wishes from fading. A rule of deciding big things together and small things by turns keeps you at ease. Balance comes from being thankful for the way of the other, not from fixing it.',
+  };
+  Object.keys(careKo).forEach(function (k) { matchMoreKo.rel[k].care = careKo[k]; matchMoreEn.rel[k].care = careEn[k]; });
+  matchMoreKo.heads.care = '오래 가려면'; matchMoreEn.heads.care = 'To last long';
+  [matchMoreKo, matchMoreEn].forEach(function (m) { m.rel.resource = swapAB(m.rel.output); m.rel.power = swapAB(m.rel.wealth); });
+  var matchMore = { ko: matchMoreKo, en: matchMoreEn };
+
+  return { names: names, dayMasters: dayMasters, elementTexts: elementTexts, yearTexts: yearTexts, luckTexts: luckTexts, matchTexts: matchTexts, matchMore: matchMore };
 });
