@@ -546,7 +546,7 @@
       function fill(s, swap) {
         return s.replace(/\{([AB])\}/g, function (m, ph, at) {
           var w = (ph === 'A') !== !!swap ? A : B;
-          return at === 0 || /[.!?]\s+$/.test(s.slice(0, at)) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+          return at === 0 || /[.!?]["”]?\s+$/.test(s.slice(0, at)) ? w.charAt(0).toUpperCase() + w.slice(1) : w; // 따옴표로 끝난 문장 뒤도 문장의 시작이다
         });
       }
       // 긴 풀이: 일간 관계에 더해 관계 속의 모습, 말, 다툼, 함께 할 일, 음양, 오행, 일지, 띠를 차례로 보여 준다.
