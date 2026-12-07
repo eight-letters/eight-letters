@@ -395,7 +395,7 @@
   function drawMatch(a, b, title, body) {
     var W = IMG_W, ea = S.STEM_ELEMENT[a.dayMaster], eb = S.STEM_ELEMENT[b.dayMaster];
     var k = canvasBase(EL_COLOR[ea][1]), x = k.x, sans = k.sans;
-    [[a, ea, W / 2 - 250, tr('첫째 사람', 'First person')], [b, eb, W / 2 + 250, tr('둘째 사람', 'Second person')]].forEach(function (p) {
+    [[a, ea, W / 2 - 250, tr('본인', 'First person')], [b, eb, W / 2 + 250, tr('상대방', 'Second person')]].forEach(function (p) {
       x.font = '700 32px ' + sans; x.fillStyle = '#7a756b'; x.fillText(p[3], p[2], 130);
       k.rr(p[2] - 150, 180, 300, 300, 56, IMG_STYLE.card);
       x.font = k.big(210); x.fillStyle = EL_COLOR[p[1]][0]; x.fillText(S.STEMS[p[0].dayMaster], p[2], 338);
@@ -523,7 +523,7 @@
   function initMatch() {
     var form = $('match-form'), box = $('match-result'), cur = null;
     setupFields('a'); setupFields('b');
-    try { // 홈에서 넣은 내 생일이 있으면 첫째 사람 칸에 미리 채운다
+    try { // 홈에서 넣은 내 생일이 있으면 본인 칸에 미리 채운다
       var saved = JSON.parse(store('session', KEY) || 'null');
       if (saved && S.compute(saved).ok) { fillFields('a', saved); setupFields('a'); }
     } catch (e) { /* 무시 */ }
@@ -540,7 +540,7 @@
       if (!a.ok || !b.ok) { box.hidden = true; return; }
       var mt = T.matchTexts[lang()];
       var key = S.stemsCombine(a.dayMaster, b.dayMaster) ? 'combine' : S.relation(S.STEM_ELEMENT[a.dayMaster], S.STEM_ELEMENT[b.dayMaster]);
-      var A = tr('첫째 사람', 'the first person'), B = tr('둘째 사람', 'the second person');
+      var A = tr('본인', 'the first person'), B = tr('상대방', 'the second person');
       // {A}, {B} 를 사람 이름으로 바꾼다. 문장 맨 앞에 오면 영어에서는 대문자로 시작한다.
       function fill(s) {
         return s.replace(/\{([AB])\}/g, function (m, ph, at) {
@@ -552,7 +552,7 @@
       add(box, [
         h('div', { class: 'sec-title' }, h('h2', { text: tr('두 사람의 궁합', 'How you fit together') })),
         h('div', { class: 'card' },
-          h('div', { class: 'pair' }, who(a, tr('첫째 사람', 'First person')), h('span', { class: 'amp', 'aria-hidden': 'true', text: '×' }), who(b, tr('둘째 사람', 'Second person'))),
+          h('div', { class: 'pair' }, who(a, tr('본인', 'First person')), h('span', { class: 'amp', 'aria-hidden': 'true', text: '×' }), who(b, tr('상대방', 'Second person'))),
           h('h3', { style: 'margin-top:18px;text-align:center', text: fill(mt[key].title) }),
           h('p', { style: 'max-width:560px;margin-inline:auto', text: fill(mt[key].body) }),
           h('dl', { class: 'more-fit' },
@@ -561,7 +561,7 @@
           h('p', { class: 'small-note', style: 'text-align:center', text: mt.note })),
         imageSaver(function () { return drawMatch(a, b, fill(mt[key].title), fill(mt[key].body)); }, tr('궁합 카드 미리보기', 'Match card preview')),
         h('div', { class: 'grid2' }, personCard(a, false), personCard(b, false)),
-        (function () { var na = notesFor(a, tr('첫째 사람', 'First person')), nb = notesFor(b, tr('둘째 사람', 'Second person')); return na || nb ? h('div', {}, na, nb) : null; })(),
+        (function () { var na = notesFor(a, tr('본인', 'First person')), nb = notesFor(b, tr('상대방', 'Second person')); return na || nb ? h('div', {}, na, nb) : null; })(),
       ]);
       box.hidden = false;
     }
