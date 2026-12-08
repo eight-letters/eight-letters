@@ -343,3 +343,7 @@ td.han{font-weight:700}
 .more-read h4:first-child{margin-top:0}
 .more-read p{margin:0 0 8px;font-size:15px;line-height:1.75}
 .more-read p b{font-weight:800;color:var(--gold-ink)}
+
+/* 2026-12-08 손가락으로 누르기 쉽게: 언어 단추와 아래쪽 링크의 누름 칸을 키움 */
+.lang button{min-height:40px;padding:4px 14px}
+.foot a{display:inline-block;padding:11px 2px}
