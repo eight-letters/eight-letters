@@ -219,7 +219,7 @@
     rel: {
       combine: {
         talk: '두 사람은 말하는 방식이 꽤 다릅니다. 한 사람이 결론부터 꺼내면 다른 사람은 과정부터 풀어 가는 식입니다. 그런데도 이야기를 나누다 보면 묘하게 빈 곳이 채워집니다. 서로의 말을 끝까지 듣고 나서 "그러니까 이런 뜻이지?" 하고 한 번 되물어 보세요. 다르게 말해도 같은 곳을 보고 있었다는 것을 자주 알게 됩니다. 급할 때일수록 짧은 글보다 얼굴을 보고 이야기하는 편이 잘 맞습니다.',
-        clash: '끌림이 큰 만큼 기대도 커지기 쉽습니다. "이 정도는 알아주겠지" 하고 넘긴 일이 쌓이면 서운함이 한꺼번에 나옵니다. 다툼이 생기면 누가 옳은지를 가리기보다 무엇이 서운했는지를 먼저 말해 보세요. 서로 다른 사람이라는 것을 다시 떠올리면 화가 금방 가라앉습니다. 하루를 넘기지 않고 풀되, 감정이 높을 때는 잠깐 쉬었다가 이야기하는 것이 좋습니다.',
+        clash: '끌림이 큰 만큼 기대도 커지기 쉽습니다. "이 정도는 알아주겠지" 하고 넘긴 일이 쌓이면 서운함이 한꺼번에 나옵니다. 다툼이 생기면 누가 옳은지를 가리기보다 무엇이 서운했는지를 먼저 말해 보세요. 서로 다른 사람이라는 것을 다시 떠올리면 화가 한결 쉽게 가라앉습니다. 하루를 넘기지 않고 풀되, 감정이 높을 때는 잠깐 쉬었다가 이야기하는 것이 좋습니다.',
         together: '역할이 나뉘는 일을 함께 하면 두 사람의 장점이 잘 드러납니다. 한 사람이 계획을 세우고 다른 사람이 분위기를 만드는 여행, 한 사람이 재료를 고르고 다른 사람이 요리하는 저녁이 그렇습니다. 처음 해 보는 일에 함께 도전하는 것도 좋습니다. 서로 다른 눈으로 본 것을 나누다 보면 같은 하루가 두 배로 풍성해집니다.',
         last: '다르기 때문에 끌리고, 다르기 때문에 가끔 어렵습니다. 그 다름을 고치려 하지 않고 재미있어할 때 이 짝은 가장 빛납니다.',
       },
@@ -230,14 +230,14 @@
         last: '거울처럼 닮은 사이는 편안함이 가장 큰 선물입니다. 편안함에 기대되, 서로를 당연하게 여기지 않는 마음만 지키면 됩니다.',
       },
       output: {
-        talk: '{A}은 먼저 묻고 챙기는 말을 자주 하고, {B}은 그 말에 힘을 얻어 자기 이야기를 꺼냅니다. 이야기의 흐름이 자연스럽게 {A}에게서 {B}에게 흐릅니다. 그러다 보면 {A}의 속마음은 뒤로 밀리기 쉽습니다. {B}이 "오늘은 어땠어?" 하고 먼저 물어 주는 것만으로도 균형이 잡힙니다. {A}은 조언을 건네기 전에, 조언을 바라는지 그냥 들어 주기를 바라는지 한 번 물어보세요.',
+        talk: '{A}은 먼저 묻고 챙기는 말을 자주 하고, {B}은 그 말에 힘을 얻어 자기 이야기를 꺼냅니다. 이야기가 자연스럽게 {A}에게서 {B}에게 흘러갑니다. 그러다 보면 {A}의 속마음은 뒤로 밀리기 쉽습니다. {B}이 "오늘은 어땠어?" 하고 먼저 물어 주는 것만으로도 균형이 잡힙니다. {A}은 조언을 건네기 전에, 조언을 바라는지 그냥 들어 주기를 바라는지 한 번 물어보세요.',
         clash: '{A}은 주는 만큼 알아주기를 바라고, {B}은 받는 것에 익숙해져 고마움을 말로 꺼내지 않게 되기 쉽습니다. 서운함은 대개 여기서 시작됩니다. {A}은 힘들 때 힘들다고 말해도 괜찮습니다. 참다가 한꺼번에 말하면 듣는 쪽은 영문을 모릅니다. {B}은 챙김이 간섭처럼 느껴질 때 짜증을 내기보다 "여기까지는 내가 해 볼게" 하고 선을 부드럽게 알려 주세요.',
         together: '{B}이 새로 시작하는 일을 {A}이 곁에서 거들 때 두 사람의 호흡이 가장 좋습니다. 함께 배우거나 무엇을 만들어 가는 일이 잘 맞습니다. 가끔은 자리를 바꿔 보세요. {B}이 하루를 통째로 계획하고 {A}은 따라가기만 하는 날을 만드는 것입니다. 받는 기쁨을 {A}도 누려 보면 주는 마음이 더 오래갑니다.',
         last: '주는 사람과 받는 사람이 정해진 듯 보여도, 고마움이 오가는 한 이 흐름은 둘 모두를 키웁니다. 가끔은 흐름을 거꾸로 돌려 보세요.',
       },
       wealth: {
         talk: '{A}은 결론과 방향을 먼저 말하는 편이고, {B}은 그 말을 듣고 자기 생각을 맞춰 보는 편입니다. 일이 빨리 정해지는 것은 좋지만 {B}의 말이 줄어들 수 있습니다. {A}은 의견을 내기 전에 "너는 어떻게 하고 싶어?" 하고 먼저 물어보세요. {B}은 다 정해진 뒤에 말하기보다 생각이 덜 익었더라도 중간에 꺼내는 편이 좋습니다. 속도가 다를 뿐 틀린 것이 아니라는 점을 서로 기억해 주세요.',
-        clash: '{A}은 답답함을, {B}은 눌리는 느낌을 받을 때 부딪힙니다. {A}의 "이렇게 하자"가 {B}에게는 "네 생각은 필요 없어"로 들릴 수 있습니다. 다툼이 생기면 {A}은 목소리를 낮추고 기다리는 시간을 가져 보세요. {B}은 물러서서 참기보다 싫은 것과 괜찮은 것을 또렷하게 말해 주세요. 정하는 사람을 일마다 바꿔 보는 것도 좋은 방법입니다.',
+        clash: '{A}은 답답함을 느끼고 {B}은 눌리는 느낌을 받을 때 부딪힙니다. {A}의 "이렇게 하자"가 {B}에게는 "네 생각은 필요 없어"로 들릴 수 있습니다. 다툼이 생기면 {A}은 목소리를 낮추고 기다리는 시간을 가져 보세요. {B}은 물러서서 참기보다 싫은 것과 괜찮은 것을 또렷하게 말해 주세요. 정하는 사람을 일마다 바꿔 보는 것도 좋은 방법입니다.',
         together: '목표가 뚜렷한 일을 함께 하면 잘 굴러갑니다. {A}이 큰 그림을 잡고 {B}이 빠진 곳을 살피는 식입니다. 짐 정리, 여행 준비, 함께 모으는 저축 같은 일이 그렇습니다. 쉬는 날만큼은 {B}이 고른 대로 따라가 보세요. {A}이 한 걸음 뒤에서 걷는 날이 있어야 {B}의 취향이 드러나고 둘의 균형도 맞춰집니다.',
         last: '이끄는 힘과 맞춰 주는 힘이 만나면 멀리 갑니다. 이끄는 쪽이 자주 묻고, 따르는 쪽이 분명히 말할수록 좋은 짝이 됩니다.',
       },
@@ -289,7 +289,7 @@
     rel: {
       combine: {
         talk: 'You two speak in quite different ways. One starts from the conclusion while the other walks through the story first. Even so, the gaps somehow fill in as you talk. Listen to the end and then ask once, "So you mean this?" You will often find you were looking at the same place in different words. When things are urgent, talking face to face suits you better than short messages.',
-        clash: 'Strong attraction easily brings high expectations. Small things you let pass, thinking the other would surely notice, pile up and come out all at once. When a quarrel starts, say what hurt before deciding who is right. Remembering that you are different people cools the anger quickly. Try to settle it within the day, but take a short break first when feelings run high.',
+        clash: 'Strong attraction easily brings high expectations. Small things you let pass, thinking the other would surely notice, pile up and come out all at once. When a quarrel starts, say what hurt before deciding who is right. Remembering that you are different people helps the anger cool. Try to settle it within the day, but take a short break first when feelings run high.',
         together: 'Your strengths show when the task has separate roles. A trip where one plans and the other sets the mood, or a dinner where one picks the ingredients and the other cooks. Trying something new together is also good. Sharing what each of you saw through different eyes makes the same day twice as rich.',
         last: 'You attract each other because you differ, and it is sometimes hard for the same reason. This pair shines most when you enjoy the difference instead of fixing it.',
       },
@@ -356,13 +356,13 @@
   // care: 오래 가려면 (일간 관계마다)
   var careKo = {
     combine: '이 사이가 오래 가려면 다름을 숙제가 아니라 재산으로 여기는 마음이 필요합니다. 상대가 내 방식대로 하지 않는다고 서운해하기보다, 그 방식이 어디에서 왔는지 물어보세요. 각자 혼자 보내는 시간도 일부러 남겨 두면 좋습니다. 떨어져 있다가 다시 만났을 때 나눌 이야기가 생기고, 끌림도 새로워집니다. 한 해에 한 번쯤은 두 사람이 함께 정한 약속을 돌아보고 고쳐 보세요.',
-    same: '이 사이가 오래 가려면 닮음에만 기대지 않는 마음이 필요합니다. 둘 다 약한 부분은 같이 비어 있기 쉬우니, 그 자리는 함께 배우거나 주변의 도움을 받는 편이 좋습니다. 서로의 가장 든든한 편이 되어 주되, 가끔은 듣기 싫은 말도 솔직하게 해 주세요. 닮은 사람의 충고는 누구의 말보다 정확합니다. 각자의 친구와 취미를 따로 지켜 두면 함께하는 시간이 더 반가워집니다.',
+    same: '이 사이가 오래 가려면 닮음에만 기대지 않는 마음이 필요합니다. 둘 다 약한 부분은 같이 비어 있기 쉬우니, 그 자리는 함께 배우거나 주변의 도움을 받는 편이 좋습니다. 서로의 가장 든든한 편이 되어 주되, 가끔은 듣기 싫은 말도 솔직하게 해 주세요. 닮은 사람의 충고는 다른 누구의 말보다 잘 와닿습니다. 각자의 친구와 취미를 따로 지켜 두면 함께하는 시간이 더 반가워집니다.',
     output: '이 사이가 오래 가려면 주고받는 양을 가끔 헤아려 보는 마음이 필요합니다. {A}은 주는 일에서 보람을 얻지만, 자기 몫의 쉼과 즐거움도 챙겨야 지치지 않습니다. {B}은 받은 것을 크게 갚으려 하기보다 작게 자주 돌려주세요. 따뜻한 말 한마디, 먼저 건네는 안부가 그것입니다. {B}이 스스로 해낸 일을 {A}이 함께 기뻐해 줄 때, 이 관계는 기대는 사이에서 함께 자라는 사이가 됩니다.',
-    wealth: '이 사이가 오래 가려면 힘의 기울기를 가끔 살펴보는 마음이 필요합니다. {A}은 잘 이끄는 만큼 책임도 혼자 지려 하기 쉬우니, 짐을 나누는 법을 익혀 보세요. {B}은 맞춰 주는 데 익숙해져 자기 바람을 잊지 않도록, 하고 싶은 일을 먼저 꺼내는 연습이 도움이 됩니다. 큰일은 함께 정하고 작은 일은 번갈아 정하는 규칙을 두면 편안합니다. 서로의 방식을 고치기보다 고마워할 때 균형이 잡힙니다.',
+    wealth: '이 사이가 오래 가려면 힘의 기울기를 가끔 살펴보는 마음이 필요합니다. {A}은 잘 이끄는 만큼 책임도 혼자 지려 하기 쉬우니, 짐을 나누는 법을 익혀 보세요. {B}은 맞춰 주는 데 익숙해지다 보면 자기 바람을 잊기 쉽습니다. 하고 싶은 일을 먼저 꺼내는 연습이 도움이 됩니다. 큰일은 함께 정하고 작은 일은 번갈아 정하는 규칙을 두면 편안합니다. 서로의 방식을 고치기보다 고마워할 때 균형이 잡힙니다.',
   };
   var careEn = {
     combine: 'For this pair to last, treat your differences as an asset, not as homework. Instead of feeling hurt that the other does not do things your way, ask where their way comes from. Leave some time for each of you to be alone on purpose. Meeting again after time apart gives you stories to share and renews the attraction. About once a year, look back at the promises you made together and adjust them.',
-    same: 'For this pair to last, do not lean on likeness alone. Where both of you are weak, the same spot tends to stay empty, so learn it together or accept help from people around you. Be the firmest ally of each other, and sometimes say honestly what is hard to hear. Advice from someone so alike is more accurate than anyone else could give. Keeping your own friends and hobbies makes the time together more welcome.',
+    same: 'For this pair to last, do not lean on likeness alone. Where both of you are weak, the same spot tends to stay empty, so learn it together or accept help from people around you. Be the firmest ally of each other, and sometimes say honestly what is hard to hear. Advice from someone so alike often lands better than advice from anyone else. Keeping your own friends and hobbies makes the time together more welcome.',
     output: 'For this pair to last, weigh now and then how much goes each way. {A} finds meaning in giving, but needs a share of rest and joy to keep from wearing out. {B} does better to give back small and often than to repay in one large gesture. A warm word or asking first how things are is enough. When {A} is glad about what {B} achieves alone, this bond turns from leaning into growing together.',
     wealth: 'For this pair to last, check the tilt of power now and then. {A} leads well and so tends to carry the responsibility alone. Learn to share the load. {B} is used to fitting in, so practicing saying first what they want keeps their own wishes from fading. A rule of deciding big things together and small things by turns keeps you at ease. Balance comes from being thankful for the way of the other, not from fixing it.',
   };
