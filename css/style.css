@@ -347,3 +347,35 @@ td.han{font-weight:700}
 /* 2026-12-08 손가락으로 누르기 쉽게: 언어 단추와 아래쪽 링크의 누름 칸을 키움 */
 .lang button{min-height:40px;padding:4px 14px}
 .foot a{display:inline-block;padding:11px 2px}
+
+/* 2026-12-11 위쪽 메뉴와 로고의 누름 칸을 40px 이상으로 */
+.logo{min-height:40px}
+.menu a{display:inline-flex;align-items:center;min-height:40px;padding-block:0}
+.top{padding-block:14px}
+/* 2026-12-11 궁합 긴 풀이의 목차 */
+.more-read .jumps{margin:0 0 4px}
+.more-read .jumps ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.more-read .jump{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer}
+.more-read .jump:hover{border-color:var(--gold-ink);color:var(--gold-ink)}
+.more-read h4{scroll-margin-top:12px}
+.more-read h4:focus{outline:0}
+.more-read h4:focus-visible{outline:2px solid var(--gold-ink);outline-offset:4px}
+/* 2026-12-11 이 기기에 생일 기억하기 */
+.remember{display:grid;gap:2px;min-width:0}
+.remember .check{min-height:40px;cursor:pointer}
+.remember .remember-note{text-align:left;padding-left:26px}
+.match-form>.remember{grid-column:1/-1}
+
+/* 2026-12-11 앱 안내 카드와 배우기 페이지의 육합·삼합·충 표 */
+.appcard{margin-top:28px}
+.appcard .btn{margin-top:14px;min-height:44px}
+td.han.rel{letter-spacing:.12em;color:var(--ink)}
+td.han.rel span{color:var(--e)}
+
+/* 2026-12-11 접근성: 옅은 글자의 대비를 4.5:1 이상으로, 초점 표시를 또렷하게 */
+:root{--muted:#645f56;--gold-text:#755c2f}
+.eyebrow,.more,.prose a:not(.btn),.more-read p b,.pair .amp{color:var(--gold-text)}
+.ch.empty b{color:var(--muted)}
+.calgrid button.dim{opacity:.6}
+.form input::placeholder{color:#6d6a62;opacity:1}
+.form input:focus-visible,.form select:focus-visible,.form .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

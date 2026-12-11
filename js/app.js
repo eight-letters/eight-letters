@@ -1,5 +1,6 @@
 // 여덟 글자 — 화면 동작. 계산은 saju.js, 풀이 글은 texts.js 에 있다.
 // 입력한 생일은 서버로 보내지 않고 주소에도 넣지 않는다. 탭을 닫으면 지워지는 sessionStorage 에만 둔다.
+// "이 기기에 생일 기억하기"를 고른 사람의 입력만 이 브라우저의 localStorage 에 남긴다 (체크를 풀면 지운다).
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -135,6 +136,37 @@
     if (!r.ok) { showErr(id, r.error); return null; }
     showErr(id, null);
     return { input: input, result: r };
+  }
+
+  // ---------- 이 기기에 생일 기억하기 (고른 사람만) ----------
+  // 체크한 사람의 입력만 이 브라우저의 localStorage 에 둔다. 서버로 보내지 않고 주소에도 넣지 않는다. 체크를 풀면 바로 지운다.
+  // getValue() 는 마지막으로 본(제출한) 입력을 돌려준다. 없으면 null.
+  function rememberBox(form, key, getValue) {
+    var btn = form.querySelector('button[type="submit"]');
+    function both(tag, ko, en) {
+      return [h(tag, { 'data-l': 'ko', lang: 'ko', text: ko }), h(tag, { 'data-l': 'en', lang: 'en', text: en })];
+    }
+    var note = h('p', { class: 'hint remember-note', id: key + '-note' },
+      both('span', '브라우저 안에만 저장되고 밖으로 나가지 않습니다. 체크를 풀면 지워집니다.', 'Stored only in this browser and never sent anywhere. Uncheck to erase.'));
+    var input = h('input', { type: 'checkbox', id: key + '-on', 'aria-describedby': key + '-note' });
+    var row = h('div', { class: 'remember' },
+      h('label', { class: 'check' }, input, ' ', both('span', '이 기기에 생일 기억하기', 'Remember the birthday on this device')), note);
+    if (btn && btn.parentNode) btn.parentNode.insertBefore(row, btn); else form.appendChild(row);
+    function save() {
+      var v = input.checked ? getValue() : null;
+      if (v) store('local', key, JSON.stringify(v));
+    }
+    input.addEventListener('change', function () {
+      if (input.checked) save(); else store('local', key, null);
+    });
+    var saved = null;
+    try { saved = JSON.parse(store('local', key) || 'null'); } catch (e) { saved = null; }
+    if (saved && typeof saved === 'object') input.checked = true; else saved = null;
+    return {
+      saved: saved,
+      save: save,
+      forget: function () { input.checked = false; store('local', key, null); },
+    };
   }
 
   // ---------- 그리기: 공통 조각 ----------
@@ -422,7 +454,7 @@
     var wrap = h('div', { class: 'imgsave' }), panel = null;
     var btn = h('button', { class: 'btn ghost small inline', type: 'button', 'aria-expanded': 'false', text: tr('그림으로 저장', 'Save as image'), onclick: toggle });
     wrap.appendChild(btn);
-    function close() { if (panel) { wrap.removeChild(panel); panel = null; } btn.setAttribute('aria-expanded', 'false'); }
+    function close() { if (panel) { wrap.removeChild(panel); panel = null; btn.focus(); } btn.setAttribute('aria-expanded', 'false'); }
     function toggle() {
       if (panel) { close(); return; }
       var canvas = draw();
@@ -448,7 +480,7 @@
           canShare ? h('button', { type: 'button', class: 'btn ghost small inline', onclick: share, text: tr('공유', 'Share') }) : null,
           h('button', { type: 'button', class: 'btn ghost small inline', onclick: close, text: tr('닫기', 'Close') })));
       wrap.appendChild(panel); btn.setAttribute('aria-expanded', 'true');
-      if (panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (panel.scrollIntoView) panel.scrollIntoView({ block: 'nearest' });
     }
     return wrap;
   }
@@ -458,6 +490,7 @@
   function initHome() {
     var form = $('me-form'), box = $('result'), current = null;
     setupFields('me');
+    var remember = rememberBox(form, 'eight-site-form-index', function () { return current; });
     function render() {
       refreshErr('me');
       if (!current) { box.hidden = true; clear(box); return; }
@@ -488,7 +521,7 @@
     }
     function reset() {
       luckGender = null; calFind = null; calState = null;
-      current = null; store('session', KEY, null); form.reset(); setupFields('me'); showErr('me', null); render();
+      current = null; store('session', KEY, null); form.reset(); remember.forget(); setupFields('me'); showErr('me', null); render();
       $('me-y').focus();
     }
     form.addEventListener('submit', function (ev) {
@@ -496,12 +529,14 @@
       var c = computeFrom('me');
       if (!c) { box.hidden = true; return; }
       current = c.input; store('session', KEY, JSON.stringify(current));
+      remember.save();
       render();
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      box.scrollIntoView({ block: 'start' });
     });
     try {
       var saved = JSON.parse(store('session', KEY) || 'null');
       if (saved && S.compute(saved).ok) { current = saved; fillFields('me', saved); setupFields('me'); }
+      else if (remember.saved && S.compute(remember.saved).ok) { fillFields('me', remember.saved); setupFields('me'); } // 기억해 둔 생일은 칸만 채우고 풀이는 누를 때 보여 준다
     } catch (e) { /* 저장된 값이 깨졌으면 무시 */ }
     rerender.push(render);
     render();
@@ -523,9 +558,12 @@
   function initMatch() {
     var form = $('match-form'), box = $('match-result'), cur = null;
     setupFields('a'); setupFields('b');
-    try { // 홈에서 넣은 내 생일이 있으면 본인 칸에 미리 채운다
-      var saved = JSON.parse(store('session', KEY) || 'null');
-      if (saved && S.compute(saved).ok) { fillFields('a', saved); setupFields('a'); }
+    var remember = rememberBox(form, 'eight-site-form-match', function () { return cur; });
+    try { // 기억해 둔 두 사람의 생일이 있으면 그것을, 없으면 홈에서 넣은 내 생일을 본인 칸에 미리 채운다
+      var kept = remember.saved, saved = JSON.parse(store('session', KEY) || 'null');
+      if (kept && kept.a && kept.b && S.compute(kept.a).ok && S.compute(kept.b).ok) {
+        fillFields('a', kept.a); setupFields('a'); fillFields('b', kept.b); setupFields('b');
+      } else if (saved && S.compute(saved).ok) { fillFields('a', saved); setupFields('a'); }
     } catch (e) { /* 무시 */ }
     function who(r, label) {
       var p = r.pillars.day, n = N();
@@ -557,9 +595,22 @@
         if (b.elements[e] >= 2 && a.elements[e] === 0) fills.push(fill(mm.fill[e], true));
       }
       if (!fills.length) fills = [mm.fillNone];
-      function sec(head, paras) { return [h('h4', { text: head })].concat(paras.map(function (p) { return h('p', { text: p }); })); }
+      // 풀이가 길어서 맨 위에 목차를 둔다. 누르면 그 제목으로 내려간다 (주소는 바꾸지 않는다).
+      var jumps = [];
+      function headEl(head, full) {
+        var el = h('h4', { id: 'mr-' + jumps.length, tabindex: '-1', text: full || head });
+        jumps.push(h('li', {}, h('button', { type: 'button', class: 'jump', text: head, onclick: function () {
+          var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try { el.focus({ preventScroll: true }); } catch (e) { /* 오래된 브라우저 */ }
+          el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        } })));
+        return el;
+      }
+      function sec(head, paras, full) { return [headEl(head, full)].concat(paras.map(function (p) { return h('p', { text: p }); })); }
+      var jumpNav = h('nav', { class: 'jumps', 'aria-label': tr('풀이 목차', 'Sections') });
       var more = h('div', { class: 'more-read' },
-        h('h4', { text: mm.heads.love }),
+        jumpNav,
+        headEl(mm.heads.love),
         h('p', {}, h('b', { text: tr('본인', 'First person') + ' · ' + stemName(da.s) + ' ' }), mm.love[da.s]),
         h('p', {}, h('b', { text: tr('상대방', 'Second person') + ' · ' + stemName(db.s) + ' ' }), mm.love[db.s]),
         sec(mm.heads.talk, [fill(rel.talk)]),
@@ -568,9 +619,10 @@
         sec(mm.heads.care, [fill(rel.care)]),
         sec(mm.heads.yy, [da.s % 2 === db.s % 2 ? mm.yy.same : mm.yy.diff]),
         sec(mm.heads.fill, fills.slice(0, 2)),
-        sec(mm.heads.day + ' · ' + S.BRANCHES[da.b] + ' × ' + S.BRANCHES[db.b], [mm.day.intro + ' ' + mm.day[S.branchRelation(da.b, db.b)]]),
-        sec(mm.heads.year + ' · ' + S.BRANCHES[a.pillars.year.b] + ' × ' + S.BRANCHES[b.pillars.year.b], [mm.year.intro + ' ' + mm.year[S.branchRelation(a.pillars.year.b, b.pillars.year.b)]]),
+        sec(mm.heads.day, [mm.day.intro + ' ' + mm.day[S.branchRelation(da.b, db.b)]], mm.heads.day + ' · ' + S.BRANCHES[da.b] + ' × ' + S.BRANCHES[db.b]),
+        sec(mm.heads.year, [mm.year.intro + ' ' + mm.year[S.branchRelation(a.pillars.year.b, b.pillars.year.b)]], mm.heads.year + ' · ' + S.BRANCHES[a.pillars.year.b] + ' × ' + S.BRANCHES[b.pillars.year.b]),
         sec(mm.heads.last, [fill(rel.last)]));
+      jumpNav.appendChild(h('ul', {}, jumps));
       clear(box);
       add(box, [
         h('div', { class: 'sec-title' }, h('h2', { text: tr('두 사람의 궁합', 'How you fit together') })),
@@ -594,8 +646,9 @@
       var a = computeFrom('a'), b = computeFrom('b');
       if (!a || !b) { cur = null; render(); return; }
       cur = { a: a.input, b: b.input };
+      remember.save();
       render();
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      box.scrollIntoView({ block: 'start' });
     });
     rerender.push(render);
   }

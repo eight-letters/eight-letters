@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eight-letters.github.io/eight-letters/sitemap.xml
