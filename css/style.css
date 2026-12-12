@@ -379,3 +379,12 @@ td.han.rel span{color:var(--e)}
 .calgrid button.dim{opacity:.6}
 .form input::placeholder{color:#6d6a62;opacity:1}
 .form input:focus-visible,.form select:focus-visible,.form .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* 태어난 계절 풀이 (할머니 말투) */
+.card.season .granny{font-size:16px;line-height:1.9}
+.card.season .granny-sub{margin:16px 0 4px;font-size:15px}
+.card.season[id]{scroll-margin-top:12px}
+.granny-top .strengths{margin:6px 0 14px}
+.granny-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.granny-nav a{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.card.season .bars{margin:12px 0 14px}
