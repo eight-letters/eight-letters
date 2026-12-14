@@ -287,7 +287,7 @@
       { name: '타고난 성품', el: e, kids: [
         h('h3', { text: dm.title }), paras(G.day[s]),
         h('h4', { class: 'granny-sub', text: '태어난 계절 · ' + season.title }), paras(season.body),
-        h('h4', { class: 'granny-sub', text: '다섯 기운' }), h('p', { class: 'granny', text: G.el.intro }), elementBars(r),
+        h('h4', { class: 'granny-sub', text: '다섯 기운' }), h('p', { class: 'granny', text: (r.notes.unknownTime && G.el.introUnknown) || G.el.intro }), elementBars(r),
         elLines.map(function (t) { return h('p', { class: 'granny', text: t }); }),
         missing ? h('p', { class: 'small-note', text: G.el.missingNote }) : null,
         r.notes.unknownTime ? h('p', { class: 'small-note', text: G.el.unknownTime }) : null,
@@ -312,7 +312,7 @@
     return [
       h('div', { class: 'card season granny-top' },
         h('span', { class: 'badge ' + EL[e], text: '할머니가 읽어 주는 내 사주' }),
-        h('p', { class: 'granny', text: G.hello[0] }),
+        h('p', { class: 'granny', text: (r.notes.unknownTime && G.helloUnknown) || G.hello[0] }),
         h('ul', { class: 'strengths', 'aria-label': '강점' }, dm.strengths.map(function (x) { return h('li', { text: x }); })),
         h('p', { class: 'granny', text: G.hello[1] }),
         h('nav', { class: 'granny-nav', 'aria-label': '풀이 차례' }, secs.map(function (x, i) {
