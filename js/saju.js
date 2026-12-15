@@ -4,7 +4,10 @@
 // 계산 규칙 (website/00_site_plan.md 의 "사주 계산 규칙"):
 //  - 해는 입춘(태양 황경 315도)에, 달은 12절기(황경 30도마다)에 바뀐다.
 //  - 날은 밤 12시에 바뀐다. 밤 11시대에 태어나면 일주는 그날 것을 쓰고, 시주는 자시(子時)이며 시간의 천간은 다음 날 기준으로 정한다 (야자시).
-//  - 입력한 시계 시간을 한국 표준시(UTC+9)로 보고 절기 시각과 비교한다. 경도 보정과 서머타임 보정은 하지 않는다.
+//  - 입력한 시계 시간은 태어난 곳(기본 서울)의 그때 시계로 본다. 시간대 자료(IANA, 브라우저에 들어 있음)로 실제 순간(UTC)을 구해
+//    절기와 비교한다. 그래서 한국의 서머타임(1948~1951, 1955~1960, 1987~1988)과 1954-03-21~1961-08-10 의 표준시 UTC+8:30 이 반영된다.
+//  - 일주와 시주는 그곳의 표준시로 센다: 서머타임 중이면 시계에서 그만큼 뺀다.
+//  - 경도 보정(진태양시)은 고를 때만 한다: 일주와 시주를 태어난 곳의 평균 태양시(UTC + 경도 × 4분)로 센다.
 //  - 음력은 브라우저에 들어 있는 한국 음력(dangi) 달력으로 양력으로 바꾼다.
 //  - 태양 황경은 Meeus 의 간이식으로 구한다. 오차는 약 0.01도, 시간으로는 15분쯤이다.
 //  - 대운은 월주에서 한 칸씩 이어진다. 양의 해에 태어난 남성과 음의 해에 태어난 여성은 앞으로(순행), 그 반대는 거꾸로(역행) 간다.
@@ -45,8 +48,105 @@
   // 절기 달 번호: 0 = 인월(입춘~), 1 = 묘월(경칩~) … 11 = 축월(소한~)
   function termMonth(ms) { return Math.floor(mod(sunLongitude(ms) - 315, 360) / 30); }
 
-  // 한국 시계 시간을 UTC ms 로
+  // 한국 시계 시간을 UTC ms 로 (UTC+9 고정. 지금 시각 계산에만 쓴다)
   function kstToMs(y, m, d, hh, mm) { return Date.UTC(y, m - 1, d, hh - KST, mm); }
+
+  // ----- 태어난 곳과 시간대 -----
+  // id 는 저장에 쓰므로 바꾸지 않는다. lon 은 동경(+)·서경(-) 도.
+  var PLACES = [
+    { id: 'seoul', ko: '서울', en: 'Seoul', tz: 'Asia/Seoul', lon: 126.98, kr: 1 },
+    { id: 'incheon', ko: '인천', en: 'Incheon', tz: 'Asia/Seoul', lon: 126.71, kr: 1 },
+    { id: 'suwon', ko: '수원', en: 'Suwon', tz: 'Asia/Seoul', lon: 127.03, kr: 1 },
+    { id: 'chuncheon', ko: '춘천', en: 'Chuncheon', tz: 'Asia/Seoul', lon: 127.73, kr: 1 },
+    { id: 'gangneung', ko: '강릉', en: 'Gangneung', tz: 'Asia/Seoul', lon: 128.90, kr: 1 },
+    { id: 'cheongju', ko: '청주', en: 'Cheongju', tz: 'Asia/Seoul', lon: 127.49, kr: 1 },
+    { id: 'daejeon', ko: '대전', en: 'Daejeon', tz: 'Asia/Seoul', lon: 127.38, kr: 1 },
+    { id: 'jeonju', ko: '전주', en: 'Jeonju', tz: 'Asia/Seoul', lon: 127.15, kr: 1 },
+    { id: 'gwangju', ko: '광주', en: 'Gwangju', tz: 'Asia/Seoul', lon: 126.85, kr: 1 },
+    { id: 'daegu', ko: '대구', en: 'Daegu', tz: 'Asia/Seoul', lon: 128.60, kr: 1 },
+    { id: 'pohang', ko: '포항', en: 'Pohang', tz: 'Asia/Seoul', lon: 129.37, kr: 1 },
+    { id: 'ulsan', ko: '울산', en: 'Ulsan', tz: 'Asia/Seoul', lon: 129.31, kr: 1 },
+    { id: 'busan', ko: '부산', en: 'Busan', tz: 'Asia/Seoul', lon: 129.08, kr: 1 },
+    { id: 'changwon', ko: '창원', en: 'Changwon', tz: 'Asia/Seoul', lon: 128.68, kr: 1 },
+    { id: 'jeju', ko: '제주', en: 'Jeju', tz: 'Asia/Seoul', lon: 126.53, kr: 1 },
+    { id: 'pyongyang', ko: '평양', en: 'Pyongyang', tz: 'Asia/Pyongyang', lon: 125.75, kr: 1 },
+    { id: 'tokyo', ko: '도쿄', en: 'Tokyo', tz: 'Asia/Tokyo', lon: 139.69 },
+    { id: 'osaka', ko: '오사카', en: 'Osaka', tz: 'Asia/Tokyo', lon: 135.50 },
+    { id: 'beijing', ko: '베이징', en: 'Beijing', tz: 'Asia/Shanghai', lon: 116.40 },
+    { id: 'shanghai', ko: '상하이', en: 'Shanghai', tz: 'Asia/Shanghai', lon: 121.47 },
+    { id: 'hongkong', ko: '홍콩', en: 'Hong Kong', tz: 'Asia/Hong_Kong', lon: 114.17 },
+    { id: 'taipei', ko: '타이베이', en: 'Taipei', tz: 'Asia/Taipei', lon: 121.56 },
+    { id: 'ulaanbaatar', ko: '울란바토르', en: 'Ulaanbaatar', tz: 'Asia/Ulaanbaatar', lon: 106.92 },
+    { id: 'manila', ko: '마닐라', en: 'Manila', tz: 'Asia/Manila', lon: 120.98 },
+    { id: 'hochiminh', ko: '호찌민', en: 'Ho Chi Minh City', tz: 'Asia/Ho_Chi_Minh', lon: 106.70 },
+    { id: 'bangkok', ko: '방콕', en: 'Bangkok', tz: 'Asia/Bangkok', lon: 100.50 },
+    { id: 'singapore', ko: '싱가포르', en: 'Singapore', tz: 'Asia/Singapore', lon: 103.82 },
+    { id: 'jakarta', ko: '자카르타', en: 'Jakarta', tz: 'Asia/Jakarta', lon: 106.85 },
+    { id: 'delhi', ko: '뉴델리', en: 'New Delhi', tz: 'Asia/Kolkata', lon: 77.21 },
+    { id: 'tashkent', ko: '타슈켄트', en: 'Tashkent', tz: 'Asia/Tashkent', lon: 69.24 },
+    { id: 'almaty', ko: '알마티', en: 'Almaty', tz: 'Asia/Almaty', lon: 76.89 },
+    { id: 'moscow', ko: '모스크바', en: 'Moscow', tz: 'Europe/Moscow', lon: 37.62 },
+    { id: 'london', ko: '런던', en: 'London', tz: 'Europe/London', lon: -0.13 },
+    { id: 'paris', ko: '파리', en: 'Paris', tz: 'Europe/Paris', lon: 2.35 },
+    { id: 'berlin', ko: '베를린', en: 'Berlin', tz: 'Europe/Berlin', lon: 13.40 },
+    { id: 'sydney', ko: '시드니', en: 'Sydney', tz: 'Australia/Sydney', lon: 151.21 },
+    { id: 'melbourne', ko: '멜버른', en: 'Melbourne', tz: 'Australia/Melbourne', lon: 144.96 },
+    { id: 'auckland', ko: '오클랜드', en: 'Auckland', tz: 'Pacific/Auckland', lon: 174.76 },
+    { id: 'honolulu', ko: '호놀룰루', en: 'Honolulu', tz: 'Pacific/Honolulu', lon: -157.86 },
+    { id: 'vancouver', ko: '밴쿠버', en: 'Vancouver', tz: 'America/Vancouver', lon: -123.12 },
+    { id: 'losangeles', ko: '로스앤젤레스', en: 'Los Angeles', tz: 'America/Los_Angeles', lon: -118.24 },
+    { id: 'denver', ko: '덴버', en: 'Denver', tz: 'America/Denver', lon: -104.99 },
+    { id: 'chicago', ko: '시카고', en: 'Chicago', tz: 'America/Chicago', lon: -87.63 },
+    { id: 'toronto', ko: '토론토', en: 'Toronto', tz: 'America/Toronto', lon: -79.38 },
+    { id: 'newyork', ko: '뉴욕', en: 'New York', tz: 'America/New_York', lon: -74.01 },
+    { id: 'mexicocity', ko: '멕시코시티', en: 'Mexico City', tz: 'America/Mexico_City', lon: -99.13 },
+    { id: 'saopaulo', ko: '상파울루', en: 'Sao Paulo', tz: 'America/Sao_Paulo', lon: -46.63 },
+  ];
+  function placeById(id) {
+    for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
+    return PLACES[0];
+  }
+
+  // 그 순간(ms, UTC)에 그 시간대의 시계가 UTC 보다 몇 분 앞서는지. 시간대 자료를 못 쓰면 null.
+  var offFmts = {};
+  function tzOffsetMin(tz, ms) {
+    try {
+      var f = offFmts[tz] || (offFmts[tz] = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+      }));
+      var o = {}, parts = f.formatToParts(new Date(ms));
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      var wall = Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second);
+      return (wall - Math.floor(ms / 1000) * 1000) / 60000;
+    } catch (e) { return null; }
+  }
+  var HALF_YEAR = 182.5 * DAY_MS;
+  // 그 순간이 서머타임이면 몇 분 당겨졌는지 (아니면 0). 반년 앞뒤의 시계보다 모두 앞서 있을 때만 서머타임으로 본다.
+  // (이름표만으로는 옛 서머타임을 알 수 없고, 1954·1961 처럼 표준시 자체가 바뀐 때를 서머타임으로 착각하지 않으려고.)
+  function dstMin(tz, ms) {
+    var o = tzOffsetMin(tz, ms), a = tzOffsetMin(tz, ms - HALF_YEAR), b = tzOffsetMin(tz, ms + HALF_YEAR);
+    if (o === null || a === null || b === null) return 0;
+    var d = o - Math.max(a, b);
+    return d > 0 ? d : 0;
+  }
+  // 그 시간대의 시계 시간을 실제 순간(ms, UTC)으로. 시계를 당긴 때 없던 시각(gap)이나 늦춘 때 두 번 있던 시각(ambiguous)도 알린다.
+  function zonedToMs(y, m, d, hh, mm, tz) {
+    var w = Date.UTC(y, m - 1, d, hh, mm);
+    var o1 = tzOffsetMin(tz, w - 14 * 3600000), o2 = tzOffsetMin(tz, w + 14 * 3600000);
+    if (o1 === null || o2 === null) return { ms: w - KST * 3600000, fallback: true };
+    var hits = [];
+    [o1, o2].forEach(function (o) {
+      var t = w - o * 60000;
+      if (Math.abs(tzOffsetMin(tz, t) - o) < 0.01 && hits.indexOf(t) < 0) hits.push(t);
+    });
+    hits.sort(function (a, b) { return a - b; });
+    if (!hits.length) return { ms: w - Math.min(o1, o2) * 60000, gap: true }; // 없던 시각: 바뀌기 전 시계로 본다
+    return { ms: hits[0], ambiguous: hits.length > 1 }; // 두 번 있던 시각: 앞의 것(서머타임 쪽)
+  }
+  function wallParts(ms) {
+    var t = new Date(ms);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), hh: t.getUTCHours(), mm: t.getUTCMinutes() };
+  }
 
   // 그 시각의 연주와 월주. y, m 은 한국 시간의 양력 연, 월.
   function yearMonthPillars(ms, y, m) {
@@ -127,7 +227,7 @@
   }
 
   // ----- 사주 계산 -----
-  // input: { calendar: 'solar' | 'lunar', year, month, day, leap, unknownTime, hour, minute }
+  // input: { calendar: 'solar' | 'lunar', year, month, day, leap, unknownTime, hour, minute, place(태어난 곳 id, 기본 'seoul'), trueSolar(경도 보정) }
   // 결과: { ok, error } 또는 { ok, solar, lunar, pillars, dayMaster, elements, counted, notes }
   function compute(input) {
     var y = +input.year, m = +input.month, d = +input.day;
@@ -153,12 +253,25 @@
       return { ok: false, error: 'time' };
     }
 
-    var ms = kstToMs(solar.y, solar.m, solar.d, hh, mm);
-    var ym = yearMonthPillars(ms, solar.y, solar.m);
-    var day = dayPillar(solar.y, solar.m, solar.d);
-    var next = new Date(Date.UTC(solar.y, solar.m - 1, solar.d + 1));
+    // 태어난 곳의 시계 → 실제 순간. 일주·시주는 그곳 표준시(서머타임을 뺌) 또는 고른 경우 평균 태양시로 센다.
+    var place = placeById(input.place);
+    var trueSolar = !!input.trueSolar && !unknown;
+    var z = zonedToMs(solar.y, solar.m, solar.d, hh, mm, place.tz);
+    var ms = z.ms;
+    var offset = z.fallback ? KST * 60 : tzOffsetMin(place.tz, ms);
+    var dst = z.fallback ? 0 : dstMin(place.tz, ms);
+    var used = unknown ? { y: solar.y, m: solar.m, d: solar.d, hh: hh, mm: mm }
+      : wallParts(trueSolar ? ms + place.lon * 4 * 60000 : ms + (offset - dst) * 60000);
+    var ym = yearMonthPillars(ms, used.y, used.m);
+    var day = dayPillar(used.y, used.m, used.d);
+    var next = new Date(Date.UTC(used.y, used.m - 1, used.d + 1));
     var nextDay = dayPillar(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate());
-    var hour = unknown ? null : hourPillar(day.s, nextDay.s, hh);
+    var hour = unknown ? null : hourPillar(day.s, nextDay.s, used.hh);
+    var time = {
+      place: place.id, tz: place.tz, abroad: !place.kr, offsetMin: offset, dstMin: dst, trueSolar: trueSolar,
+      gap: !!z.gap, ambiguous: !!z.ambiguous, fallback: !!z.fallback,
+      used: used, shifted: !unknown && (used.y !== solar.y || used.m !== solar.m || used.d !== solar.d || used.hh !== hh || used.mm !== mm),
+    };
 
     // 절기 경계 근처인지: 앞뒤로 시간을 옮겼을 때 달이 달라지면 경계 근처다.
     function differs(hours) {
@@ -180,7 +293,7 @@
     return {
       ok: true, solar: solar, lunar: lunar, pillars: pillars, sajuYear: ym.sajuYear, birthMs: ms,
       dayMaster: day.s, elements: elements, counted: counted,
-      notes: { boundary: boundary, lateNight: !unknown && hh === 23, unknownTime: unknown },
+      notes: { boundary: boundary, lateNight: !unknown && used.hh === 23, unknownTime: unknown, time: time },
     };
   }
 
@@ -247,5 +360,6 @@
     compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
     lunarSupported: lunarSupported, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
     sunLongitude: sunLongitude, dayPillar: dayPillar, _kstToMs: kstToMs, _termMonth: termMonth,
+    PLACES: PLACES, placeById: placeById, tzOffsetMin: tzOffsetMin, dstMin: dstMin, zonedToMs: zonedToMs,
   };
 });

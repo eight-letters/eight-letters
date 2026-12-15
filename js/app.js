@@ -92,6 +92,7 @@
       $(id + '-leap-row').hidden = !lunar;
       if (!lunar) $(id + '-leap').checked = false;
       $(id + '-t').disabled = $(id + '-unknown').checked;
+      if ($(id + '-solar')) { $(id + '-solar').disabled = $(id + '-unknown').checked; if ($(id + '-unknown').checked) $(id + '-solar').checked = false; }
     }
     Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', sync); });
     $(id + '-unknown').addEventListener('change', sync);
@@ -111,6 +112,7 @@
       calendar: readCal(id), year: parseInt(y, 10), month: parseInt(m, 10), day: parseInt(d, 10),
       leap: $(id + '-leap').checked, unknownTime: unknown,
       hour: unknown ? 0 : parseInt(t.slice(0, 2), 10), minute: unknown ? 0 : parseInt(t.slice(3, 5), 10),
+      place: $(id + '-place') ? $(id + '-place').value : 'seoul', trueSolar: !unknown && !!($(id + '-solar') && $(id + '-solar').checked),
     };
   }
   function fillFields(id, v) {
@@ -119,7 +121,19 @@
     $(id + '-y').value = v.year; $(id + '-m').value = v.month; $(id + '-d').value = v.day;
     $(id + '-leap').checked = !!v.leap; $(id + '-unknown').checked = !!v.unknownTime;
     $(id + '-t').value = v.unknownTime ? '' : ('0' + v.hour).slice(-2) + ':' + ('0' + v.minute).slice(-2);
+    if ($(id + '-place')) $(id + '-place').value = S.placeById(v.place).id; // 예전에 저장한 생일에는 장소가 없다 → 서울
+    if ($(id + '-solar')) $(id + '-solar').checked = !!v.trueSolar;
   }
+  // 태어난 곳 목록의 글을 화면 언어에 맞춘다 (option 에는 두 언어 글을 함께 넣을 수 없어서)
+  function placeLabels() {
+    Array.prototype.forEach.call(doc.querySelectorAll('select[id$="-place"] option, select[id$="-place"] optgroup'), function (o) {
+      var t = o.getAttribute('data-' + lang());
+      if (!t) return;
+      if (o.tagName === 'OPTGROUP') o.label = t; else o.textContent = t;
+    });
+  }
+  placeLabels();
+  rerender.push(placeLabels);
   function showErr(id, code) {
     var el = $(id + '-err');
     if (!code) { el.hidden = true; el.textContent = ''; el.removeAttribute('data-code'); return; }
@@ -203,7 +217,19 @@
     var out = [], b = r.notes.boundary;
     if (r.notes.unknownTime) out.push(tr('태어난 시간을 모른다니 시주는 비워 두었단다. 여섯 글자로 풀어 주마.', 'The hour pillar is left empty because the time of birth is unknown. The reading uses six letters.'));
     if (b === 'very-near') out.push(tr('너는 절기가 바뀌는 시각에서 1시간 안에 태어났구나. 셈의 오차 안이라 월주(또는 연주)가 바로 앞이나 뒤의 것일 수도 있단다.', 'You were born within an hour of a solar term. That is within the margin of error, so your month (or year) pillar could be the one just before or after.'));
-    if (b === 'near') out.push(tr('너는 절기가 바뀌는 날 근처에 태어났구나. 한국 시간으로 셈했으니, 한국 밖에서 태어났다면 월주(또는 연주)가 다를 수 있단다.', 'You were born close to a solar term. The chart assumes Korea Standard Time, so if you were born outside Korea your month (or year) pillar may differ.'));
+    if (b === 'near') out.push(tr('너는 절기가 바뀌는 날 근처에 태어났구나. 태어난 시간과 곳이 조금만 달라도 월주(또는 연주)가 바뀔 수 있으니 한 번 더 확인해 보렴.', 'You were born close to a solar term. A small change in the time or place of birth can change your month (or year) pillar, so please double-check them.'));
+    var t = r.notes.time;
+    if (t && !r.notes.unknownTime) {
+      var pl = S.placeById(t.place), at = ('0' + t.used.hh).slice(-2) + ':' + ('0' + t.used.mm).slice(-2);
+      var day = t.used.y + '-' + t.used.m + '-' + t.used.d, dayKo = t.used.y + '년 ' + t.used.m + '월 ' + t.used.d + '일 ', atKo = t.used.hh + '시' + (t.used.mm ? ' ' + t.used.mm + '분' : ''), ro = t.used.mm ? '으로' : '로', other = day !== r.solar.y + '-' + r.solar.m + '-' + r.solar.d;
+      if (t.fallback) out.push(tr('이 브라우저가 시간대 자료를 읽지 못해 한국 표준시로 셈했단다.', 'This browser could not read time zone data, so Korea Standard Time was used.'));
+      if (t.abroad) out.push(tr(pl.ko + '의 그때 시간대로 셈했단다.', 'The chart uses the time zone of ' + pl.en + ' at that time.'));
+      if (t.tz === 'Asia/Seoul' && t.offsetMin - t.dstMin === 510) out.push(tr('그때 한국 표준시는 지금보다 30분 늦었단다(1954~1961년). 절기는 그 시계로 맞추어 셈했지.', 'Korean standard time was 30 minutes behind the present time then (1954–1961). The solar terms were matched to that clock.'));
+      if (t.gap) out.push(tr('그날은 시계를 당긴 날이라 그 시각은 시계에 없었단다. 당기기 전의 시계로 셈했지.', 'Clocks were moved ahead that day, so that time did not exist. It was read as the clock before the change.'));
+      if (t.ambiguous) out.push(tr('그날은 시계를 늦춘 날이라 그 시각이 두 번 있었단다. 앞의 것(서머타임 시각)으로 셈했지.', 'Clocks were moved back that day, so that time happened twice. The earlier one (daylight saving time) was used.'));
+      if (t.dstMin && !t.trueSolar && !t.gap) out.push(tr('그때는 서머타임이라 시계가 ' + (t.dstMin === 60 ? '1시간' : t.dstMin + '분') + ' 빨랐단다. 그만큼 빼서 ' + (other ? dayKo : '') + atKo + ro + ' 일주와 시주를 셈했지.', 'Daylight saving time was in effect, so clocks were ' + (t.dstMin === 60 ? 'one hour' : t.dstMin + ' minutes') + ' ahead. The day and hour pillars use ' + (other ? day + ' ' : '') + at + ' instead.'));
+      if (t.trueSolar) out.push(tr('태어난 곳의 경도로 시간을 맞추어 ' + (other ? dayKo : '') + atKo + '(평균 태양시)' + ro + ' 일주와 시주를 셈했단다.', 'The day and hour pillars use ' + (other ? day + ' ' : '') + at + ', mean solar time for the longitude of the place of birth.'));
+    }
     if (b === 'unknown-time') out.push(tr('너는 절기가 바뀌는 날에 태어났구나. 태어난 시간에 따라 월주(또는 연주)가 달라질 수 있어서, 낮 12시로 셈했단다.', 'You were born on the day a solar term begins. Your month (or year) pillar depends on the time of birth; noon was assumed.'));
     if (r.notes.lateNight) out.push(tr('너는 밤 11시대에 태어났구나. 일주는 그날 것을 쓰고 시주는 자시로 셈했단다. 다음 날로 넘겨 보는 방식도 있지.', 'You were born between 11 p.m. and midnight. The day pillar stays that day and the hour is counted as Ja (子). Some schools move it to the next day instead.'));
     return out.length ? h('div', { class: 'notes' }, out.map(function (t) { return h('p', { class: 'note', text: (who ? who + ': ' : '') + t }); })) : null;
