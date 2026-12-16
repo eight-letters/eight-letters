@@ -305,6 +305,21 @@
       m ? h('h4', { class: 'granny-sub', text: '넘치는 기운은 · ' + m.title }) : null, m ? paras(m.body) : null,
       gTip(f.tip), h('p', { class: 'small-note', text: lt.note })] }];
   }
+  // 채움 날: 그날 천간의 오행이 내게 가장 적은 기운(S.luckElements 의 fill)과 같은 날. 개운법 글이 있는 한국어 화면에서만
+  function fillInfo(r) {
+    var lt = T.luckTipTexts && T.luckTipTexts[lang()];
+    if (!lt || !S.luckElements) return null;
+    var f = S.luckElements(r).fill;
+    return { e: f, name: ['나무', '불', '흙', '쇠', '물'][f] };
+  }
+  function fillDayNote(r, at, today) {
+    var fi = fillInfo(r);
+    if (!fi || !at || S.STEM_ELEMENT[at.day.s] !== fi.e) return null;
+    return h('p', { class: 'fillnote', text: (today ? '오늘' : '이날') + '은 네게 적은 ' + fi.name + ' 기운이 들어오는 채움 날이란다. 아래 개운 한 가지를 해 보기 좋은 날이지.' });
+  }
+  function fillLegend(fi) {
+    return fi ? h('p', { class: 'fillnote' }, h('b', { class: 'filldot', 'aria-hidden': 'true' }), ' 채움 날: 네게 적은 ' + fi.name + ' 기운이 들어오는 날이란다. 그날을 누르면 개운 한 가지가 보이지.') : null;
+  }
   // 날마다 바뀌는 개운 한 줄: 가장 적은 기운의 여섯 줄 가운데 날짜로 하나. 한국어만
   function luckLine(r, y, m, d, today) {
     var lt = T.luckTipTexts && T.luckTipTexts[lang()];
@@ -465,19 +480,20 @@
         var w = new Date(c.y, c.m - 1, day).getDay();
         return lang() === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][w] + ', ' + MONTHS[c.m - 1] + ' ' + day : c.m + '월 ' + day + '일 ' + '일월화수목금토'.charAt(w) + '요일';
       }
-      var cells = [], hits = [], i;
+      var cells = [], hits = [], i, fi = fillInfo(r);
       for (i = 0; i < lead; i++) cells.push(h('span', { 'aria-hidden': 'true' }));
       for (i = 1; i <= days; i++) (function (day) {
         var at = F.at(S, new Date(c.y, c.m - 1, day, 12, 0));
         if (!at) { cells.push(h('span', { class: 'off', text: String(day) })); return; }
         var e = S.STEM_ELEMENT[at.day.s], today = isNow && day === t.getDate();
         // 길일 찾기: 고른 일과 어울리는 관계의 날만 또렷하게 둔다
+        var fillDay = !!fi && e === fi.e;
         var hit = calFind && S.relation(S.STEM_ELEMENT[r.dayMaster], e) === calFind;
         if (hit) hits.push(day);
-        cells.push(h('button', { type: 'button', class: EL[e] + (today ? ' now' : '') + (calFind && !hit ? ' dim' : ''), 'aria-pressed': c.d === day ? 'true' : 'false',
-          'aria-label': dateText(day) + ' ' + pillarName(at.day) + (today ? tr(' (오늘)', ' (today)') : ''),
+        cells.push(h('button', { type: 'button', class: EL[e] + (today ? ' now' : '') + (fillDay ? ' fill' : '') + (calFind && !hit ? ' dim' : ''), 'aria-pressed': c.d === day ? 'true' : 'false',
+          'aria-label': dateText(day) + ' ' + pillarName(at.day) + (today ? tr(' (오늘)', ' (today)') : '') + (fillDay ? ' (채움 날)' : ''),
           onclick: function () { calState.d = day; draw(); } },
-          h('span', { text: String(day) }), h('i', { lang: 'zh-Hant', 'aria-hidden': 'true', text: S.STEMS[at.day.s] + S.BRANCHES[at.day.b] })));
+          h('span', { text: String(day) }), h('i', { lang: 'zh-Hant', 'aria-hidden': 'true', text: S.STEMS[at.day.s] + S.BRANCHES[at.day.b] }), fillDay ? h('b', { class: 'filldot', 'aria-hidden': 'true' }) : null));
       })(i);
       var detail;
       if (c.d) {
@@ -487,7 +503,7 @@
         var mood = today ? d.mood : d.mood.replace(/^오늘은/, '이날은').replace(/^Today is/, 'This is');
         detail = h('div', { class: 'calday ' + EL[d.element], 'aria-live': 'polite' },
           h('span', { class: 'badge ' + EL[d.element], text: dateText(c.d) + ' · ' + S.STEMS[d.pillar.s] + S.BRANCHES[d.pillar.b] + ' ' + pillarName(d.pillar) + tr('일', ' day') + (today ? tr(' · 오늘', ' · today') : '') }),
-          h('h3', { text: d.title }), h('p', { text: mood + ' ' + d.body }), luckLine(r, c.y, c.m, c.d, today));
+          h('h3', { text: d.title }), h('p', { text: mood + ' ' + d.body }), fillDayNote(r, at, today), luckLine(r, c.y, c.m, c.d, today));
       } else detail = h('div', { class: 'calday', 'aria-live': 'polite' }, h('p', { text: tr('날짜를 누르면 그날의 운세를 읽어 주마.', 'Tap a date to read that day.') }));
       clear(box);
       add(box, [
@@ -506,6 +522,7 @@
             h('div', { class: 'calgrid head', 'aria-hidden': 'true' }, (lang() === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['일', '월', '화', '수', '목', '금', '토']).map(function (w) { return h('span', { text: w }); })),
             h('div', { class: 'calgrid' }, cells),
             h('div', { class: 'callegend' }, [0, 1, 2, 3, 4].map(function (e) { return h('span', { class: 'chip ' + EL[e], text: N().elementHan[e] + ' ' + N().elementSound[e] }); })),
+            fillLegend(fi),
             calFind ? h('div', { class: 'calhits' },
               h('b', { text: tr('이달의 어울리는 날', 'Days that suit it this month') }),
               h('div', {}, hits.map(function (day) { return h('button', { type: 'button', onclick: function () { calState.d = day; draw(); }, text: tr(day + '일', String(day)) }); })),
