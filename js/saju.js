@@ -351,6 +351,17 @@
     return GROUPS[best];
   }
 
+  // 개운법: fill = 가장 적은 오행 (같으면 나를 낳는 것, 나, 내가 낳는 것, 내가 이기는 것, 나를 이기는 것 차례)
+  // many = 셋 이상인 가장 많은 오행 (같으면 내 오행 먼저, 아니면 앞 순서. 생활 리듬과 같은 규칙), 없으면 -1
+  function luckElements(r) {
+    var e = STEM_ELEMENT[r.dayMaster], c = r.elements, fill = -1, max = Math.max.apply(null, c);
+    [4, 0, 1, 2, 3].forEach(function (k) { var x = (e + k) % 5; if (fill < 0 || c[x] < c[fill]) fill = x; });
+    var many = max < 3 ? -1 : c[e] === max ? e : c.indexOf(max);
+    return { fill: fill, many: many };
+  }
+  // 날마다 바뀌는 번호 (양력 날짜 기준, 0부터 n-1)
+  function dayIndex(y, m, d, n) { return Math.floor(Date.UTC(y, m - 1, d) / 86400000) % n; }
+
   // 천간합: 甲己 乙庚 丙辛 丁壬 戊癸
   function stemsCombine(a, b) { return a !== b && mod(a - b, 5) === 0; }
 
@@ -366,7 +377,7 @@
   return {
     STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, STEM_ELEMENT: STEM_ELEMENT, BRANCH_ELEMENT: BRANCH_ELEMENT,
     MIN_YEAR: MIN_YEAR, MAX_YEAR: MAX_YEAR,
-    compute: compute, yearAt: yearAt, relation: relation, strongestGroup: strongestGroup, GROUPS: GROUPS, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
+    compute: compute, yearAt: yearAt, relation: relation, strongestGroup: strongestGroup, luckElements: luckElements, dayIndex: dayIndex, GROUPS: GROUPS, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
     lunarSupported: lunarSupported, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
     sunLongitude: sunLongitude, dayPillar: dayPillar, _kstToMs: kstToMs, _termMonth: termMonth,
     PLACES: PLACES, placeById: placeById, tzOffsetMin: tzOffsetMin, dstMin: dstMin, zonedToMs: zonedToMs,
