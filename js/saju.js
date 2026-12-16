@@ -342,6 +342,15 @@
   var RELATIONS = ['same', 'output', 'wealth', 'power', 'resource'];
   function relation(a, b) { return RELATIONS[mod(b - a, 5)]; }
 
+  // 직장운·사업운 조각을 고르는 무리: 일간 자신을 뺀 글자를 일간에서 본 다섯 무리로 세어 가장 많은 것.
+  // 0 peer(같음) 1 output(내가 낳음) 2 wealth(내가 이김) 3 officer(나를 이김) 4 resource(나를 낳음). 같으면 wealth, officer, output, resource, peer 차례
+  var GROUPS = ['peer', 'output', 'wealth', 'officer', 'resource'], GROUP_ORDER = [2, 3, 1, 4, 0];
+  function strongestGroup(r) {
+    var e = STEM_ELEMENT[r.dayMaster], best = -1, bestN = -1;
+    GROUP_ORDER.forEach(function (k) { var n = r.elements[(e + k) % 5] - (k === 0 ? 1 : 0); if (n > bestN) { best = k; bestN = n; } });
+    return GROUPS[best];
+  }
+
   // 천간합: 甲己 乙庚 丙辛 丁壬 戊癸
   function stemsCombine(a, b) { return a !== b && mod(a - b, 5) === 0; }
 
@@ -357,7 +366,7 @@
   return {
     STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, STEM_ELEMENT: STEM_ELEMENT, BRANCH_ELEMENT: BRANCH_ELEMENT,
     MIN_YEAR: MIN_YEAR, MAX_YEAR: MAX_YEAR,
-    compute: compute, yearAt: yearAt, relation: relation, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
+    compute: compute, yearAt: yearAt, relation: relation, strongestGroup: strongestGroup, GROUPS: GROUPS, stemsCombine: stemsCombine, branchRelation: branchRelation, luckCycles: luckCycles, luckIndexAt: luckIndexAt,
     lunarSupported: lunarSupported, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
     sunLongitude: sunLongitude, dayPillar: dayPillar, _kstToMs: kstToMs, _termMonth: termMonth,
     PLACES: PLACES, placeById: placeById, tzOffsetMin: tzOffsetMin, dstMin: dstMin, zonedToMs: zonedToMs,

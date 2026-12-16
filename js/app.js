@@ -279,12 +279,21 @@
       { head: '배움과 재능', el: (e + 4) % 5, d: t.learn[Math.min(learn, 3)] },
     ];
   }
-  // 할머니가 읽어 주는 한 편의 풀이. 인사 → 일곱 섹션 → 맺음. 글이 한국어만 있어 영어 화면에서는 null 을 돌려주고 예전 칸을 쓴다.
+  // 할머니가 읽어 주는 한 편의 풀이. 인사 → 아홉 섹션(직장운·사업운 글이 없으면 일곱) → 맺음. 글이 한국어만 있어 영어 화면에서는 null 을 돌려주고 예전 칸을 쓴다.
   // 조각을 고르는 기준: 성품 = 일간 + (일간 × 태어난 달) + 오행 개수 / 태어난 날 = 60갑자 / 재물·일·배움 = tenPick /
-  // 생활 리듬 = 가장 많은 오행 + 태어난 때 / 올해 = 내 일간의 오행이 본 올해·내년 천간의 오행
-  var G_NUM = ['하나', '둘', '셋', '넷', '다섯', '여섯', '일곱'];
+  // 생활 리듬 = 가장 많은 오행 + 태어난 때 / 올해 = 내 일간의 오행이 본 올해·내년 천간의 오행 / 직장운·사업운 = jobSecs
+  var G_NUM = ['하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
   function paras(text) { return text.split('\n\n').map(function (p) { return h('p', { class: 'granny', text: p }); }); }
   function gTip(text) { return h('p', { class: 'tip', text: '할미가 권하는 일: ' + text }); }
+  // 직장운·사업운: 일간 + 가장 많은 무리(S.strongestGroup). 글이 아직 없으면 섹션을 빼고 일곱 섹션만 보인다
+  function jobSecs(r) {
+    var jt = T.careerTexts && T.careerTexts[lang()], t = jt && jt[r.dayMaster];
+    if (!t) return [];
+    var g = S.strongestGroup(r), el = (S.STEM_ELEMENT[r.dayMaster] + S.GROUPS.indexOf(g)) % 5;
+    return [['직장운', t.career[g]], ['사업운', t.business[g]]].map(function (x) {
+      return { name: x[0], el: el, kids: [h('h3', { text: x[1].title }), paras(x[1].body), gTip(x[1].tip)] };
+    });
+  }
   function grannyReading(r) {
     var G = T.grannyTexts && T.grannyTexts[lang()], st = T.seasonTexts && T.seasonTexts[lang()], it = T.iljuTexts && T.iljuTexts[lang()], ten = tenPick(r);
     if (!G || !st || !it || !ten) return null;
@@ -333,7 +342,7 @@
         h('h4', { class: 'granny-sub', text: '내년은 · ' + yearName(nxt) }),
         h('p', { class: 'granny', text: G.year.mood[ne].replace('{해는}', '내년은') + ' ' + G.year.next[S.relation(e, ne)] }),
         h('p', { class: 'small-note', text: G.year.note })] },
-    ]);
+    ]).concat(jobSecs(r));
 
     return [
       h('div', { class: 'card season granny-top' },
