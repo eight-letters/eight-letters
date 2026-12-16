@@ -288,7 +288,7 @@
   // 직장운·사업운: 일간 + 가장 많은 무리(S.strongestGroup). 글이 아직 없으면 섹션을 빼고 일곱 섹션만 보인다
   function jobSecs(r) {
     var jt = T.careerTexts && T.careerTexts[lang()], t = jt && jt[r.dayMaster];
-    if (!t) return [];
+    if (!t || !S.strongestGroup) return []; // 예전 saju.js 가 캐시에 남아 있으면 섹션을 뺀다
     var g = S.strongestGroup(r), el = (S.STEM_ELEMENT[r.dayMaster] + S.GROUPS.indexOf(g)) % 5;
     return [['직장운', t.career[g]], ['사업운', t.business[g]]].map(function (x) {
       return { name: x[0], el: el, kids: [h('h3', { text: x[1].title }), paras(x[1].body), gTip(x[1].tip)] };
@@ -297,7 +297,7 @@
   // 개운법: 가장 적은 기운을 채우는 법 + (셋 이상인 기운이 있으면) 덜어 내는 법. S.luckElements 가 고른다. 한국어만
   function luckSec(r) {
     var lt = T.luckTipTexts && T.luckTipTexts[lang()];
-    if (!lt) return [];
+    if (!lt || !S.luckElements) return [];
     var L = S.luckElements(r), f = lt.fill[L.fill], m = L.many >= 0 ? lt.many[L.many] : null;
     return [{ name: '개운법', el: L.fill, kids: [
       h('h3', { text: f.title }), paras(f.body),
@@ -308,7 +308,7 @@
   // 날마다 바뀌는 개운 한 줄: 가장 적은 기운의 여섯 줄 가운데 날짜로 하나. 한국어만
   function luckLine(r, y, m, d, today) {
     var lt = T.luckTipTexts && T.luckTipTexts[lang()];
-    if (!lt) return null;
+    if (!lt || !S.luckElements || !S.dayIndex) return null;
     var f = S.luckElements(r).fill, list = lt.daily[f];
     return h('p', { class: 'tip', text: (today ? '오늘' : '이날') + '의 개운 한 가지 (' + ['나무', '불', '흙', '쇠', '물'][f] + ' 기운 채우기): ' + list[S.dayIndex(y, m, d, list.length)] });
   }
