@@ -39,6 +39,31 @@
     return el;
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  // 칸을 다시 그리면 누른 단추가 지워져 키보드 초점이 페이지 맨 앞으로 간다. 다시 그린 뒤 같은 순서의 단추로 초점을 돌려준다.
+  // 고른 날의 풀이처럼 data-say 가 붙은 글이 바뀌면 화면 낭독기에 읽어 준다 (다시 그리면 aria-live 칸도 새로 생겨 읽히지 않으므로).
+  function keepFocus(box, redraw) {
+    var btns = box.querySelectorAll('button'), at = Array.prototype.indexOf.call(btns, doc.activeElement), before = sayText(box);
+    redraw();
+    if (at < 0) return;
+    btns = box.querySelectorAll('button');
+    if (btns.length) btns[Math.min(at, btns.length - 1)].focus();
+    var now = sayText(box);
+    if (now && now !== before) say(now);
+  }
+  function sayText(box) { var el = box.querySelector('[data-say]'); return el ? (el.innerText || el.textContent).replace(/\s+/g, ' ').trim() : ''; }
+  var live = null;
+  function say(t) {
+    if (!live) { live = h('div', { class: 'sr', 'aria-live': 'polite' }); doc.body.appendChild(live); }
+    live.textContent = '';
+    setTimeout(function () { live.textContent = t; }, 60);
+  }
+  // 풀이를 보여 준 뒤 풀이 제목으로 초점을 옮겨 화면 낭독기가 읽기 시작하게 한다
+  function focusHead(box) {
+    var hd = box.querySelector('h2');
+    if (!hd) return;
+    hd.setAttribute('tabindex', '-1');
+    try { hd.focus({ preventScroll: true }); } catch (e) { hd.focus(); }
+  }
 
   // ---------- 언어 ----------
   var rerender = [];
@@ -418,7 +443,8 @@
   // 대운: 10년마다 바뀌는 흐름. 방향을 정하려면 성별이 필요해서 이 칸에서만 묻는다. getG, setG 로 읽고 적는다.
   function luckCard(r, getG, setG) {
     var box = h('div', { class: 'card luck' }), sel = null;
-    function draw() {
+    function draw() { keepFocus(box, drawNow); }
+    function drawNow() {
       var gt = T.grannyTexts && T.grannyTexts[lang()], lt = (gt && gt.luck) || T.luckTexts[lang()], L = S.luckCycles(r, getG());
       clear(box);
       if (!L) {
@@ -444,7 +470,7 @@
             onclick: function () { sel = i; draw(); } },
             h('small', { text: tr(age + '세~', 'Age ' + age) }), h('i', { lang: 'zh-Hant', 'aria-hidden': 'true', text: S.STEMS[x.s] + S.BRANCHES[x.b] }), h('small', { text: String(x.fromYear) }));
         })),
-        h('div', { class: 'luckday ' + EL[e], 'aria-live': 'polite' },
+        h('div', { class: 'luckday ' + EL[e], 'data-say': '' },
           h('span', { class: 'badge ' + EL[e], text: c.fromYear + '~' + c.toYear + ' · ' + S.STEMS[c.s] + S.BRANCHES[c.b] + ' ' + pillarName(c) + tr(' 대운', ' cycle') + (sel === nowI ? tr(' · 지금', ' · now') : '') }),
           h('h3', { text: rel.title }), h('p', { text: rel.body })),
         h('p', { class: 'small-note', text: lt.note + (L.approx ? ' ' + lt.approx : '') }),
@@ -465,7 +491,8 @@
   var calState = null; // { y, m, d } 보고 있는 달과 고른 날. 페이지를 다시 그려도 남는다
   function calendarCard(r) {
     var box = h('div', { class: 'card cal' });
-    function draw() {
+    function draw() { keepFocus(box, drawNow); }
+    function drawNow() {
       var t = new Date(), c = calState;
       if (!c) c = calState = { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
       var isNow = c.y === t.getFullYear() && c.m === t.getMonth() + 1;
@@ -501,10 +528,10 @@
         var today = isNow && c.d === t.getDate();
         // 운세 글의 첫 줄은 "오늘은 …"으로 시작하므로, 다른 날에는 "이날은 …"으로 바꾼다
         var mood = today ? d.mood : d.mood.replace(/^오늘은/, '이날은').replace(/^Today is/, 'This is');
-        detail = h('div', { class: 'calday ' + EL[d.element], 'aria-live': 'polite' },
+        detail = h('div', { class: 'calday ' + EL[d.element], 'data-say': '' },
           h('span', { class: 'badge ' + EL[d.element], text: dateText(c.d) + ' · ' + S.STEMS[d.pillar.s] + S.BRANCHES[d.pillar.b] + ' ' + pillarName(d.pillar) + tr('일', ' day') + (today ? tr(' · 오늘', ' · today') : '') }),
           h('h3', { text: d.title }), h('p', { text: mood + ' ' + d.body }), fillDayNote(r, at, today), luckLine(r, c.y, c.m, c.d, today));
-      } else detail = h('div', { class: 'calday', 'aria-live': 'polite' }, h('p', { text: tr('날짜를 누르면 그날의 운세를 읽어 주마.', 'Tap a date to read that day.') }));
+      } else detail = h('div', { class: 'calday', 'data-say': '' }, h('p', { text: tr('날짜를 누르면 그날의 운세를 읽어 주마.', 'Tap a date to read that day.') }));
       clear(box);
       add(box, [
         h('div', { class: 'calwrap' },
@@ -695,7 +722,7 @@
       current = c.input; store('session', KEY, JSON.stringify(current));
       remember.save();
       render();
-      box.scrollIntoView({ block: 'start' });
+      box.scrollIntoView({ block: 'start' }); focusHead(box);
     });
     try {
       var saved = JSON.parse(store('session', KEY) || 'null');
@@ -812,7 +839,7 @@
       cur = { a: a.input, b: b.input };
       remember.save();
       render();
-      box.scrollIntoView({ block: 'start' });
+      box.scrollIntoView({ block: 'start' }); focusHead(box);
     });
     rerender.push(render);
   }
